@@ -289,6 +289,23 @@ h1,h2,h3,.persona,.h2{font-family:var(--fh)!important}
 @media(min-width:641px){.hero h1{font-size:clamp(48px,5.4vw,84px);white-space:nowrap}}
 /* آيباد وكمبيوتر: أسئلة أصغر */
 @media(min-width:641px){.q h3{font-size:clamp(26px,2.8vw,38px);margin-bottom:8px}.q .hint{font-size:16px;margin-bottom:26px}.prog{margin-bottom:24px}.shead{margin-bottom:28px}.opts{gap:14px}.opt{border-radius:16px}.opt .tx{padding:12px 18px 16px}.opt b{font-size:17px}.opt span.s{font-size:13.5px;margin-top:2px;line-height:1.55}.opt .ic{width:50px;height:50px;margin:20px 18px 0}.opt .ic svg{width:24px;height:24px}.opt .ic.emo{font-size:26px}.opt .ck{top:12px;inset-inline-end:12px;width:30px;height:30px}.opt .im,.opts.n7 .opt .im{aspect-ratio:16/10}.opts.n4 .opt .im{aspect-ratio:4/3.4}.qnav{margin-top:28px}.screen{min-height:0}.stage{min-height:0}}
+/* بطاقة المشاركة، الخصم، الفوتر */
+.share-top{margin-top:22px}
+.cardm{position:fixed;inset:0;z-index:60;background:rgba(10,7,5,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px}
+.cardm[hidden]{display:none}
+.cardm-in{display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%;width:min(420px,100%)}
+.cardm img{display:block;height:min(68vh,640px);width:auto;max-width:100%;border-radius:14px;box-shadow:0 30px 70px -20px #000;-webkit-touch-callout:default}
+.cardm p{margin:0;font:400 13.5px/1.6 var(--f);color:#cbbcae;text-align:center}
+.cardm .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.cardm .row .btn{flex:1;min-width:120px}
+.cardm .wait{font:400 15px var(--f);color:var(--cream)}
+.disc{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1px dashed rgba(232,207,143,.5);border-radius:16px;background:rgba(201,164,92,.08)}
+.disc b{font:600 18px var(--f);color:var(--gold1)}.disc span{display:block;font:400 14px var(--f);color:#cbbcae;margin-top:2px}
+.disc code{font:700 20px/1 var(--f);letter-spacing:.08em;color:#fbf6f0;background:rgba(0,0,0,.25);padding:10px 16px;border-radius:10px;cursor:pointer}
+footer .soc{display:flex;gap:10px;margin-top:14px}
+footer .soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid #d6ccc5;color:var(--primary)}
+footer .soc a:hover{background:var(--primary);color:#fff;text-decoration:none;border-color:var(--primary)}
+footer .soc svg{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -353,7 +370,8 @@ h1,h2,h3,.persona,.h2{font-family:var(--fh)!important}
 <footer><div class="wrap">
  <div><img src="logo.webp" alt="شعار نكهة المشروب" width="274" height="198"><div>وجهتك الأولى لعالم القهوة المختصة، بمحاصيل سعودية وعالمية وأدوات التحضير ومكائن القهوة.</div></div>
  <div><h4>روابط</h4><ul><li><a href="https://drinks-aroma.com/">المتجر</a></li><li><a href="https://drinks-aroma.com/brands">العلامات التجارية</a></li><li><a href="#quiz">ابدأ الاختبار</a></li></ul></div>
- <div><h4>تواصل معنا</h4><ul><li>واتساب: <a href="https://wa.me/966592995399">966592995399+</a></li><li><a href="https://drinks-aroma.com/">drinks-aroma.com</a></li></ul></div>
+ <div><h4>تواصل معنا</h4><ul><li>واتساب: <a href="https://wa.me/966592995399">966592995399+</a></li><li><a href="https://drinks-aroma.com/">drinks-aroma.com</a></li></ul><div class="soc"><a href="https://x.com/drinksaroma" target="_blank" rel="noopener" aria-label="حساب نكهة المشروب على إكس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a><a href="https://wa.me/966592995399" target="_blank" rel="noopener" aria-label="واتساب نكهة المشروب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1.1-1.4-1.9-1-1 .7c-1-.4-2.4-1.8-2.9-2.9l.7-1-1-1.9z"/></svg></a><a href="https://drinks-aroma.com/" target="_blank" rel="noopener" aria-label="متجر نكهة المشروب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 12h-13z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg></a></div></div>
+ <div class="base">© 2026 نكهة المشروب. جميع الحقوق محفوظة · الرقم الضريبي 311003515800003</div>
 </div></footer>
 
 <script>
@@ -449,6 +467,7 @@ function go(n,back){
 }
 function pick(v){
  const q=Q[i];A[q.k]=isNaN(v)?v:+v;save();
+ if(!started){started=true;track('quiz_start')}
  document.querySelectorAll('#screen .opt').forEach(b=>{const on=b.dataset.v===String(v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  $('next').disabled=false;
  setTimeout(()=>{if(i<Q.length-1)go(i+1);else showResult()},620);
@@ -546,22 +565,83 @@ function showResult(){
  const card=(x,k)=>{const c=x.c;return `<article class="card crop${k===0?' lead':''}"><div class="pimg">${ph(c)}${im(c.img,c.n+' من '+c.r)}<span class="pct">تطابق ${pct(x.s)}%</span>${k===0?'<span class="best">الأنسب لك</span>':''}</div><div class="bd"><div class="roaster">${esc(c.r)}${kindLb[c.k]?` · ${kindLb[c.k]}`:''}</div><h4>${esc(c.n)}</h4><dl class="facts">${fact('بلد المنشأ',c.cty)}${fact('المنطقة والارتفاع',c.o)}${fact('المعالجة',c.p)}${fact('السلالة',c.v)}</dl><div class="nl">النكهات</div>${c.notes?`<div class="notes">${c.notes.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:`<p class="nonotes">تفاصيل الإيحاءات في صفحة المنتج</p>`}<p class="why">${why(c)}</p><div class="ft">${price(c.pr,c.was)}${c.wt?`<span class="wt">${esc(c.wt)}</span>`:''}<a class="btn btn-gold" href="${c.u}" target="_blank" rel="noopener">اشترِ الآن <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div></div></article>`};
  const mini=x=>{const c=x.c;return `<a class="card mini" href="${c.u}" target="_blank" rel="noopener"><div class="pimg">${ph(c)}${im(c.img,c.n)}<span class="pct">${pct(x.s)}%</span></div><div class="bd"><div class="roaster">${esc(c.r)}${kindLb[c.k]?` · ${kindLb[c.k]}`:''}</div><h4>${esc(c.n)}</h4><div class="mn">${esc((c.notes||[c.cty||'']).slice(0,3).join(' · '))}</div><div class="ft">${price(c.pr,c.was)}<span class="go">عرض المنتج</span></div></div></a>`};
  const tcard=t=>`<article class="card tool"><div class="ti"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[RIC[t.r]||'v']}"/></svg>${t.img?im(t.img,t.n):''}</div><div class="bd"><div class="roaster">${RL[t.role||t.r]||''}</div><h4>${esc(t.n)}</h4><div class="ft">${price(t.pr,t.was)}<a class="btn btn-line" href="${t.u}" target="_blank" rel="noopener">اشترِ الآن</a></div></div></article>`;
+ RES={pn,pd,tags:[LB.method[A.method],LB.drink[A.drink],LB.mood[A.mood]],prof,top:ranked[0]&&ranked[0].c,topPct:ranked[0]&&pct(ranked[0].s)};
  const summary=`نتيجتي في اكتشف قهوتك: ${pn}. المحاصيل المرشحة: ${ranked.map(x=>x.c.n).join('، ')}. الأدوات: ${tools.map(t=>t.n).join('، ')}.`;
- $('result').innerHTML=`<div class="top"><div><div class="tags"><span>${LB.method[A.method]}</span><span>${LB.drink[A.drink]}</span><span>${LB.mood[A.mood]}</span></div><div class="eyebrow" style="color:#cdb7a2">شخصيتك في التذوق</div><h2 class="persona">${pn}</h2><p class="lead">${pd}. هذه اختياراتنا لك من نكهة المشروب.</p></div>
+ $('result').innerHTML=`<div class="top"><div><div class="tags"><span>${LB.method[A.method]}</span><span>${LB.drink[A.drink]}</span><span>${LB.mood[A.mood]}</span></div><div class="eyebrow" style="color:#cdb7a2">شخصيتك في التذوق</div><h2 class="persona">${pn}</h2><p class="lead">${pd}. هذه اختياراتنا لك من نكهة المشروب.</p><button class="btn btn-gold share-top" type="button" data-share>احفظ بطاقتك وشاركها</button></div>
   <div>${prof.map(p=>`<div class="meter"><span>${p[0]}</span><div class="t"><i data-w="${Math.min(100,p[1])}"></i></div></div>`).join('')}</div></div>
+ ${CFG.discount.code?`<div class="disc"><div><b>خصم ${esc(CFG.discount.pct)} لمكمّلي الاختبار</b><span>${esc(CFG.discount.note||'استخدم الكود عند الدفع في متجر نكهة المشروب')}</span></div><code id="discCode" title="اضغط للنسخ">${esc(CFG.discount.code)}</code></div>`:''}
  <h3 class="sub">محاصيل مرشحة لك <small>مرتبة حسب نسبة التطابق</small></h3><div class="cards crops">${ranked.map(card).join('')}</div>
  <h3 class="sub">محاصيل أخرى قريبة من ذوقك <small>من ${C.length} منتج متوفر في المتجر</small></h3><div class="cards minis">${more.map(mini).join('')}</div>
  <h3 class="sub">طقم أدواتك <small>اخترناه من ${T.length} أداة حسب طريقتك ومستواك</small></h3><div class="cards tools">${tools.map(tcard).join('')}</div>
  <h3 class="sub">وصفتك لأول كوب</h3><div class="recipe">${recipe().map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
- <div class="acts"><a class="btn btn-cream" href="https://wa.me/966592995399?text=${encodeURIComponent(summary+' أود الطلب أو الاستشارة.')}">اطلب عبر واتساب</a><button class="btn btn-line" type="button" id="copy">انسخ النتيجة</button><button class="btn btn-line" type="button" id="again">أعد الاختبار</button><span class="toast" id="toast" role="status"></span></div>
+ <div class="acts"><button class="btn btn-gold" type="button" data-share>احفظ بطاقتك وشاركها</button><a class="btn btn-cream" href="https://wa.me/966592995399?text=${encodeURIComponent(summary+' أود الطلب أو الاستشارة.')}">اطلب عبر واتساب</a><button class="btn btn-line" type="button" id="copy">انسخ النتيجة</button><button class="btn btn-line" type="button" id="again">أعد الاختبار</button><span class="toast" id="toast" role="status"></span></div>
  `;
  $('quizBox').style.display='none';$('result').style.display='block';save();
+ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=openCard);
+ if($('discCode'))$('discCode').onclick=()=>{navigator.clipboard.writeText(CFG.discount.code).then(()=>{$('discCode').textContent='تم النسخ';setTimeout(()=>$('discCode').textContent=CFG.discount.code,1500)}).catch(()=>{});track('discount_copy')};
+ if(!restoring)track('quiz_complete',{persona:pn});
  if(!restoring)$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'});
  setTimeout(()=>{document.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%');document.querySelectorAll('#result .card').forEach((c,k)=>setTimeout(()=>c.classList.add('in'),k*110))},reduce?0:250);
  $('copy').onclick=()=>{navigator.clipboard.writeText(summary).then(()=>$('toast').textContent='تم نسخ النتيجة').catch(()=>$('toast').textContent='تعذّر النسخ')};
  $('again').onclick=()=>{for(const k in A)delete A[k];i=0;$('result').style.display='none';$('quizBox').style.display='block';paint();$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'})};
  try{localStorage.setItem('dfc-last',JSON.stringify(A))}catch(e){}
 }
+/* إعدادات: كود الخصم وأدوات التتبّع (تُعبّأ بالقيم الحقيقية فقط) */
+const CFG={discount:{code:'',pct:'',note:''},ga:'',snap:'',tiktok:'',meta:''};
+let started=false,RES=null;
+function track(n,p){p=p||{};try{if(window.gtag)gtag('event',n,p);if(window.snaptr)snaptr('track','CUSTOM_EVENT_1',{description:n});if(window.ttq)ttq.track(n==='quiz_complete'?'CompleteRegistration':n==='store_click'?'ClickButton':'ViewContent',{description:n});if(window.fbq)fbq('trackCustom',n,p)}catch(e){}}
+function loadJS(u){const s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s)}
+if(CFG.ga){loadJS('https://www.googletagmanager.com/gtag/js?id='+CFG.ga);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',CFG.ga)}
+if(CFG.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CFG.meta);fbq('track','PageView')}
+if(CFG.snap){(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var s='script';var r=t.createElement(s);r.async=!0;r.src=n;var u=t.getElementsByTagName(s)[0];u.parentNode.insertBefore(r,u)})(window,document,'https://sc-static.net/scevent.min.js');snaptr('init',CFG.snap);snaptr('track','PAGE_VIEW')}
+if(CFG.tiktok){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._t=ttq._t||{};ttq._t[e]=+new Date;var o=d.createElement("script");o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(CFG.tiktok);ttq.page()}(window,document,'ttq')}
+/* بطاقة الستوري 9:16 */
+const loadImg=src=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=src});
+function cover(x,m,dx,dy,dw,dh){const r=Math.max(dw/m.width,dh/m.height),w=m.width*r,h=m.height*r;x.drawImage(m,dx+(dw-w)/2,dy+(dh-h)/2,w,h)}
+function wrapLines(x,t,max){const w=t.split(' '),out=[];let l='';for(const s of w){const n=l?l+' '+s:s;if(x.measureText(n).width>max&&l){out.push(l);l=s}else l=n}if(l)out.push(l);return out}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+async function drawCard(){
+ const R=RES,W=1080,H=1920;
+ try{await Promise.all(['700 120px Amiri','400 40px Amiri','400 40px Vazirmatn','600 40px Vazirmatn'].map(f=>document.fonts.load(f,'اكتشف قهوتك 123')))}catch(e){}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle='#1e1612';x.fillRect(0,0,W,H);
+ try{const hm=await loadImg('img/hero-espresso.webp');cover(x,hm,0,0,W,880)}catch(e){}
+ let g=x.createLinearGradient(0,0,0,880);g.addColorStop(0,'rgba(30,22,18,.35)');g.addColorStop(.55,'rgba(30,22,18,.55)');g.addColorStop(1,'#1e1612');x.fillStyle=g;x.fillRect(0,0,W,880);
+ try{const lg=await loadImg('logo.webp');const lw=230,lh=lw*lg.height/lg.width;x.fillStyle='rgba(246,242,238,.96)';rr(x,W/2-lw/2-34,70,lw+68,lh+40,26);x.fill();x.drawImage(lg,W/2-lw/2,90,lw,lh)}catch(e){}
+ x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+ x.font='400 42px Amiri, serif';x.fillStyle='#cdb7a2';x.fillText('شخصيتي في التذوق',W/2,700);
+ const kw=x.measureText('شخصيتي في التذوق').width;x.strokeStyle='rgba(205,183,162,.6)';x.lineWidth=2;x.beginPath();x.moveTo(W/2-kw/2-30,686);x.lineTo(W/2-kw/2-110,686);x.moveTo(W/2+kw/2+30,686);x.lineTo(W/2+kw/2+110,686);x.stroke();
+ let fs=150;x.font=`700 ${fs}px Amiri, serif`;while(x.measureText(R.pn).width>940&&fs>70){fs-=6;x.font=`700 ${fs}px Amiri, serif`}
+ g=x.createLinearGradient(140,0,940,0);g.addColorStop(0,'#fbf6f0');g.addColorStop(.5,'#e8cf8f');g.addColorStop(1,'#fbf6f0');x.fillStyle=g;x.fillText(R.pn,W/2,860);
+ x.font='400 38px Vazirmatn, sans-serif';x.fillStyle='#d9cbc2';let y=975;for(const l of wrapLines(x,R.pd,860).slice(0,3)){x.fillText(l,W/2,y);y+=58}
+ x.font='500 32px Vazirmatn, sans-serif';const tw=R.tags.map(t=>x.measureText(t).width+56),tot=tw.reduce((a,b)=>a+b,0)+(tw.length-1)*16;let tx=W/2+tot/2;y+=10;
+ R.tags.forEach((t,k)=>{const w=tw[k];x.strokeStyle='rgba(232,207,143,.55)';x.lineWidth=2;rr(x,tx-w,y,w,64,32);x.stroke();x.fillStyle='#e8cf8f';x.fillText(t,tx-w/2,y+43);tx-=w+16});
+ y+=150;
+ R.prof.forEach(p=>{x.textAlign='right';x.font='400 34px Vazirmatn, sans-serif';x.fillStyle='#d9c6b3';x.fillText(p[0],960,y+12);const bx=140,bw=600,v=Math.min(100,p[1])/100;x.fillStyle='rgba(246,239,231,.16)';x.fillRect(bx,y,bw,5);x.fillStyle='#e8cf8f';x.fillRect(bx+bw*(1-v),y,bw*v,5);x.beginPath();x.arc(bx+bw*(1-v),y+2.5,11,0,7);x.fill();y+=70});
+ x.textAlign='center';
+ if(R.top){y+=10;x.fillStyle='rgba(201,164,92,.1)';x.strokeStyle='rgba(232,207,143,.4)';x.lineWidth=2;rr(x,110,y,860,180,28);x.fill();x.stroke();
+  x.font='400 30px Vazirmatn, sans-serif';x.fillStyle='#b9a999';x.fillText('محصولي الأنسب'+(R.topPct?` · تطابق ${R.topPct}%`:''),W/2,y+60);
+  let f2=50;x.font=`700 ${f2}px Amiri, serif`;while(x.measureText(R.top.n).width>800&&f2>30){f2-=3;x.font=`700 ${f2}px Amiri, serif`}x.fillStyle='#fbf6f0';x.fillText(R.top.n,W/2,y+122);
+  x.font='400 28px Vazirmatn, sans-serif';x.fillStyle='#e8cf8f';x.fillText(R.top.r||'',W/2,y+166)}
+ x.font='500 32px Vazirmatn, sans-serif';x.fillStyle='#cdb7a2';x.fillText('اكتشف قهوتك مع نكهة المشروب',W/2,H-100);
+ x.direction='ltr';x.font='400 28px Vazirmatn, sans-serif';x.fillStyle='#9d8b7c';x.fillText(location.host||'drinks-aroma.com',W/2,H-55);
+ return cv;
+}
+async function openCard(){
+ if(!RES)return;track('share_card_open');
+ let m=$('cardm');
+ if(!m){m=document.createElement('div');m.className='cardm';m.id='cardm';m.setAttribute('role','dialog');m.setAttribute('aria-label','بطاقة نتيجتك');
+  m.innerHTML='<div class="cardm-in"><span class="wait" id="cmWait">نجهّز بطاقتك…</span><img id="cmImg" alt="بطاقة نتيجتك" hidden><p id="cmHint">شاركها في الستوري، أو احفظها في صورك. على الآيفون تقدر تضغط مطوّلاً على الصورة ثم «حفظ في الصور».</p><div class="row"><button class="btn btn-gold" type="button" id="cmShare">شارك بطاقتك</button><a class="btn btn-line" id="cmSave" download="بطاقة-قهوتي.png" href="#">حفظ الصورة</a><button class="btn btn-line" type="button" id="cmClose">إغلاق</button></div></div>';
+  document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});$('cmClose').onclick=()=>m.hidden=true}
+ m.hidden=false;$('cmImg').hidden=true;$('cmWait').hidden=false;
+ const cv=await drawCard();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const url=URL.createObjectURL(blob);
+ $('cmImg').src=url;$('cmImg').hidden=false;$('cmWait').hidden=true;$('cmSave').href=url;$('cmSave').onclick=()=>track('share_card_save');
+ const file=new File([blob],'my-coffee.png',{type:'image/png'});const sh=$('cmShare');
+ const can=navigator.canShare&&navigator.canShare({files:[file]});sh.hidden=!can;
+ sh.onclick=()=>{track('share_card_share');navigator.share({files:[file],title:'اكتشف قهوتك',text:'شخصيتي في التذوق: '+RES.pn+'\nاكتشف قهوتك أنت: '+location.origin}).catch(()=>{})};
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cardm'))$('cardm').hidden=true});
+$('result').addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;if(a.href.includes('drinks-aroma.com'))track('store_click',{item:(a.closest('.card')?.querySelector('h4')?.textContent||'').trim()});else if(a.href.includes('wa.me'))track('whatsapp_click')});
 /* البقاء في نفس المكان بعد تحديث الصفحة */
 let st=null;try{st=JSON.parse(sessionStorage.getItem(SK)||'null')}catch(e){}
 /* بعد انتهاء الاختبار: الرجوع يفتح الصفحة الرئيسية من جديد */
