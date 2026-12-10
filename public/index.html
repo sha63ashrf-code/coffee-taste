@@ -562,10 +562,12 @@ function showResult(){
 }
 /* البقاء في نفس المكان بعد تحديث الصفحة */
 let st=null;try{st=JSON.parse(sessionStorage.getItem(SK)||'null')}catch(e){}
+/* بعد انتهاء الاختبار: الرجوع يفتح الصفحة الرئيسية من جديد */
+if(st&&st.r){st=null;try{sessionStorage.removeItem(SK);sessionStorage.removeItem(SK+'-y')}catch(e){}}
 if(st&&st.A&&typeof st.A==='object'){for(const q of Q)if(st.A[q.k]!==undefined)A[q.k]=st.A[q.k];i=Math.min(Math.max(parseInt(st.i)||0,0),Q.length-1)}
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 paint();
-if(st&&st.r&&Q.every(q=>A[q.k]!==undefined)){restoring=true;try{showResult()}finally{restoring=false}}
+addEventListener('pageshow',e=>{if(e.persisted&&$('result').style.display==='block'){for(const k in A)delete A[k];i=0;$('result').style.display='none';$('quizBox').style.display='block';paint();scrollTo(0,0);try{sessionStorage.removeItem(SK+'-y')}catch(e){}}});
 const saveY=()=>{try{sessionStorage.setItem(SK+'-y',String(Math.round(scrollY)))}catch(e){}};
 let sy;addEventListener('scroll',()=>{clearTimeout(sy);sy=setTimeout(saveY,150)},{passive:true});
 addEventListener('pagehide',saveY);
