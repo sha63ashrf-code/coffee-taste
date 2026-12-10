@@ -574,7 +574,7 @@ function showResult(){
  <h3 class="sub">محاصيل أخرى قريبة من ذوقك <small>من ${C.length} منتج متوفر في المتجر</small></h3><div class="cards minis">${more.map(mini).join('')}</div>
  <h3 class="sub">طقم أدواتك <small>اخترناه من ${T.length} أداة حسب طريقتك ومستواك</small></h3><div class="cards tools">${tools.map(tcard).join('')}</div>
  <h3 class="sub">وصفتك لأول كوب</h3><div class="recipe">${recipe().map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
- <div class="acts"><button class="btn btn-gold" type="button" data-share>احفظ بطاقتك وشاركها</button><a class="btn btn-cream" href="https://wa.me/966592995399?text=${encodeURIComponent(summary+' أود الطلب أو الاستشارة.')}">اطلب عبر واتساب</a><button class="btn btn-line" type="button" id="copy">انسخ النتيجة</button><button class="btn btn-line" type="button" id="again">أعد الاختبار</button><span class="toast" id="toast" role="status"></span></div>
+ <div class="acts"><button class="btn btn-gold" type="button" data-share>احفظ بطاقتك وشاركها</button><a class="btn btn-cream" href="https://drinks-aroma.com/" target="_blank" rel="noopener">اطلب عبر المتجر الإلكتروني</a><button class="btn btn-line" type="button" id="copy">انسخ النتيجة</button><button class="btn btn-line" type="button" id="again">أعد الاختبار</button><span class="toast" id="toast" role="status"></span></div>
  `;
  $('quizBox').style.display='none';$('result').style.display='block';save();
  document.querySelectorAll('[data-share]').forEach(b=>b.onclick=openCard);
