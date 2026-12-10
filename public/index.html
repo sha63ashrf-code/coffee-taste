@@ -404,7 +404,7 @@ const T=[{"n":"حقيبة القهوة المختصة الفاخرة","r":"kit",
 const A={},$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let i=0,busy=false;
+let i=0,busy=false,restoring=false;const SK='dfc-state';const save=()=>{try{sessionStorage.setItem(SK,JSON.stringify({A,i,r:$('result').style.display==='block'}))}catch(e){}};
 
 /* هيدر وظهور العناصر و Parallax */
 const hero=$('hero');requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('on')));
@@ -433,6 +433,7 @@ function paint(){
  
  $('next').disabled=A[q.k]===undefined;
  $('next').textContent=i===Q.length-1?'اعرض نتيجتي':'التالي';
+ save();
 }
 function go(n,back){
  if(busy||n<0||n>=Q.length)return;
@@ -442,7 +443,7 @@ function go(n,back){
  setTimeout(()=>{i=n;paint();s.classList.remove('out');s.classList.add('pre');void s.offsetWidth;s.classList.remove('pre','back');busy=false},380);
 }
 function pick(v){
- const q=Q[i];A[q.k]=isNaN(v)?v:+v;
+ const q=Q[i];A[q.k]=isNaN(v)?v:+v;save();
  document.querySelectorAll('#screen .opt').forEach(b=>{const on=b.dataset.v===String(v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  $('next').disabled=false;
  setTimeout(()=>{if(i<Q.length-1)go(i+1);else showResult()},620);
@@ -549,14 +550,24 @@ function showResult(){
  <h3 class="sub">وصفتك لأول كوب</h3><div class="recipe">${recipe().map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
  <div class="acts"><a class="btn btn-cream" href="https://wa.me/966592995399?text=${encodeURIComponent(summary+' أود الطلب أو الاستشارة.')}">اطلب عبر واتساب</a><button class="btn btn-line" type="button" id="copy">انسخ النتيجة</button><button class="btn btn-line" type="button" id="again">أعد الاختبار</button><span class="toast" id="toast" role="status"></span></div>
  `;
- $('quizBox').style.display='none';$('result').style.display='block';
- $('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'});
+ $('quizBox').style.display='none';$('result').style.display='block';save();
+ if(!restoring)$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'});
  setTimeout(()=>{document.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%');document.querySelectorAll('#result .card').forEach((c,k)=>setTimeout(()=>c.classList.add('in'),k*110))},reduce?0:250);
  $('copy').onclick=()=>{navigator.clipboard.writeText(summary).then(()=>$('toast').textContent='تم نسخ النتيجة').catch(()=>$('toast').textContent='تعذّر النسخ')};
  $('again').onclick=()=>{for(const k in A)delete A[k];i=0;$('result').style.display='none';$('quizBox').style.display='block';paint();$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'})};
  try{localStorage.setItem('dfc-last',JSON.stringify(A))}catch(e){}
 }
+/* البقاء في نفس المكان بعد تحديث الصفحة */
+let st=null;try{st=JSON.parse(sessionStorage.getItem(SK)||'null')}catch(e){}
+if(st&&st.A&&typeof st.A==='object'){for(const q of Q)if(st.A[q.k]!==undefined)A[q.k]=st.A[q.k];i=Math.min(Math.max(parseInt(st.i)||0,0),Q.length-1)}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 paint();
+if(st&&st.r&&Q.every(q=>A[q.k]!==undefined)){restoring=true;try{showResult()}finally{restoring=false}}
+const saveY=()=>{try{sessionStorage.setItem(SK+'-y',String(Math.round(scrollY)))}catch(e){}};
+let sy;addEventListener('scroll',()=>{clearTimeout(sy);sy=setTimeout(saveY,150)},{passive:true});
+addEventListener('pagehide',saveY);
+let y0=0;try{y0=+sessionStorage.getItem(SK+'-y')||0}catch(e){}
+if(y0){const to=()=>scrollTo(0,y0);requestAnimationFrame(to);addEventListener('load',()=>requestAnimationFrame(to),{once:true})}
 }
 </script>
 </body>
