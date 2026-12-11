@@ -333,7 +333,7 @@ footer .soc svg{width:17px;height:17px}
  <div class="rv">
   <div class="eyebrow both">عن التجربة</div>
   <h2 class="h2">تذوّق يُقرأ كما يقرؤه باريستا خبير</h2>
-  <p>أربعة أسئلة قصيرة عن طريقة تحضيرك، وكيف تشرب قهوتك، والنكهات التي تحبها، والحموضة التي تفضّلها. من إجاباتك نرسم ملفك الحسّي، ثم نختار لك من رفوف نكهة المشروب المحاصيل والأدوات التي تناسبك، مع وصفة جاهزة لأول كوب.</p>
+  <p>أربعة أسئلة قصيرة عن طريقة تحضيرك، والتجربة التي تحبها في كوبك، والنكهات التي تحبها، والحموضة التي تفضّلها. من إجاباتك نرسم ملفك الحسّي، ثم نختار لك من رفوف نكهة المشروب المحاصيل والأدوات التي تناسبك، مع وصفة جاهزة لأول كوب.</p>
  </div>
  <div class="duo rv" aria-hidden="true">
   <figure class="a"><img src="img/about-1.webp" alt="" loading="lazy" width="1000" height="1500"></figure>
@@ -407,8 +407,8 @@ const Q=[
   ['esp','إسبريسو','أحب القهوة المركزة والغنية',,'img/espresso.webp'],['home','مكينة قهوة منزلية','أحب السهولة والسرعة',,'img/q-home.webp'],
   ['caps','كبسولات','قهوتي لازم تكون جاهزة بسرعة',,'img/q-caps.webp'],['cold','كولد برو','أحب تحضير قهوتي الباردة',,'img/q-cold.webp'],
   ['multi','أكثر من طريقة','أستخدم أكثر من طريقة وأحب التجربة',,'img/beans.webp']]},
- {k:'drink',t:'كيف تحب تشرب قهوتك؟',h:'لتحديد فئة المشروبات التي تفضلها.',o:[
-  ['black','سوداء وصافية','بدون إضافات',P.m0],['milk','مع الحليب','مثل اللاتيه والكابتشينو',P.m2],['iced','باردة ومثلجة','ومنعشة',P.ice],['sweet','حلوة بالنكهات','مثل الكراميل والفانيلا',P.drop],['all','يتغير مزاجي','وأحب كل الأنواع',P.mix]]},
+ {k:'style',t:'كيف تحب تكون تجربة قهوتك؟',h:'لنعرف الطابع الذي تبحث عنه في كوبك.',o:[
+  ['clear','أحب النكهات الواضحة والمميزة','',P.sun],['balanced','أحب الطعم المتوازن والسهل','',P.b2],['bold','أحب النكهات القوية والجريئة','',P.b3],['explore','أحب اكتشاف نكهات جديدة وغير معتادة','',P.compass]]},
  {k:'flavor',t:'أي نكهة تتمنى تكتشفها في كوبك؟',h:'لتحديد نوع المحصول الأقرب لذوقك.',o:[
   ['fruit','فاكهية','توت، فراولة، فواكه استوائية',P.fruit],['choc','شوكولاتية','كاكاو، شوكولاتة داكنة',P.choc],['nut','مكسرات','لوز، بندق، جوز',P.nut],['sweet','حلوة','عسل، كراميل، سكر بني',P.drop],['floral','زهرية','ياسمين، زهور، روائح عطرية',P.floral]]},
  {k:'acid',t:'كيف تحب حموضة القهوة؟',h:'لتحديد مستوى الحموضة الذي يناسب ذوقك.',o:[
@@ -482,9 +482,9 @@ function score(c){
  let s=c[FL[A.flavor]]*10;
  s+=(2-Math.abs(c.acid-AT[A.acid]))*6;
  const m=A.method;s+=(m==='esp'||m==='caps'?c.esp:m==='multi'?(c.esp+c.fil)/2:c.fil)*4;
- const d=A.drink;s+=d==='milk'?c.milk*4:d==='black'?(3-c.milk)*2+c.fil:d==='iced'?c.f*2+c.acid*2:d==='sweet'?c.sw*3+c.c:c.milk*1.5+2;
+ const st=A.style;s+=Math.min(12,st==='clear'?c.f*2+c.acid*2:st==='balanced'?(c.c+c.nu)*2+(c.acid<=2?2:0):st==='bold'?c.body*2+c.esp*2:(c.f+c.l)*2);
  s-=c.dec*20;
- if(m==='caps')s+=c.k==='b'?-30:15;else s+=c.k==='c'?-200:c.k==='d'?(d==='black'?-4:-14):0;
+ if(m==='caps')s+=c.k==='b'?-30:15;else s+=c.k==='c'?-200:c.k==='d'?(st==='balanced'?-4:-14):0;
  if(c.est)s-=10;
  if(/كغ/.test(c.wt||''))s-=3;
  return s;
@@ -506,7 +506,7 @@ function why(c){
  if(c[FL[A.flavor]]>=2)r.push('إيحاءاته تطابق النكهة التي تبحث عنها');
  if((A.method==='esp'||A.method==='caps')&&c.esp>=2)r.push('يتألق في الإسبريسو');
  if(['v60','chemex','home','cold'].includes(A.method)&&c.fil>=3)r.push('ممتاز في التقطير');
- if(A.drink==='milk'&&c.milk>=2)r.push('يصمد مع الحليب');
+ if(A.style==='clear'&&c.f+c.acid>=5)r.push('نكهاته واضحة ومشرقة');if(A.style==='balanced'&&c.c+c.nu>=3)r.push('متوازن وسهل الشرب');if(A.style==='bold'&&c.body>=2.5)r.push('قوامه غني وجريء');if(A.style==='explore'&&c.f+c.l>=4)r.push('محصول غير معتاد يستحق التجربة');
  if(A.level==='pro'&&c.pr>=120)r.push('محصول استثنائي للخبراء');
  if(A.level==='beg'&&c.pr<70)r.push('بداية ممتازة بسعر لطيف');
  if(c.k==='d')r.unshift('أظرف تقطير جاهزة بدون أدوات');
@@ -527,15 +527,14 @@ function pickT(role,used){
  const t=win.sort((a,b)=>b.s-a.s)[0];used.add(t);return Object.assign({},t,{role});
 }
 function kit(){
- const m=A.method,L=A.level,d=A.drink;
+ const m=A.method,L=A.level;
  const R={v60:['brewer',L==='pro'?'grinder_e':'grinder_h','kettle','scale','filter'],
   chemex:['chemex',L==='pro'?'grinder_e':'grinder_h','kettle','scale','server'],
-  esp:['grinder_e','tamp',d==='milk'||d==='all'||d==='sweet'?'pitcher':'pf','scale','pf'],
+  esp:['grinder_e','tamp','pitcher','scale','pf'],
   home:['grinder_e','filter','urn','storage'],
-  caps:['caps',d==='milk'||d==='sweet'?'pitcher':'kettle','storage'],
+  caps:['caps','pitcher','storage'],
   cold:[L==='pro'||L==='exp'?'tower':'brewer','grinder_h','ice','scale','storage'],
   multi:['aero','brewer','grinder_h','kettle','scale']}[m].slice();
- if((d==='iced'||A.mood==='fresh')&&!R.includes('ice'))R.splice(R.length-1,1,'ice');
  const used=new Set(),out=[];
  for(const r of [...new Set(R)]){const t=pickT(r,used);if(t)out.push(t);if(out.length>=5)break}
  return out;
@@ -547,7 +546,7 @@ function showResult(){
  const pct=s=>Math.max(55,Math.min(98,Math.round(s/MAX*100)));
  const tools=kit();
  const [pn,pd]=PER[A.flavor];
- const LB={method:{v60:'V60',chemex:'كيمكس',esp:'إسبريسو',home:'مكينة منزلية',caps:'كبسولات',cold:'كولد برو',multi:'أكثر من طريقة'},drink:{black:'سوداء',milk:'بالحليب',iced:'مثلجة',sweet:'حلوة',all:'كل الأنواع'},mood:{calm:'لحظة هدوء',strong:'كوب قوي',fresh:'انتعاش',treat:'كوب يدللك'}};
+ const LB={method:{v60:'V60',chemex:'كيمكس',esp:'إسبريسو',home:'مكينة منزلية',caps:'كبسولات',cold:'كولد برو',multi:'أكثر من طريقة'},style:{clear:'نكهات واضحة',balanced:'طعم متوازن',bold:'قوي وجريء',explore:'مستكشف نكهات'},mood:{calm:'لحظة هدوء',strong:'كوب قوي',fresh:'انتعاش',treat:'كوب يدللك'}};
  const prof=[['الفاكهة',A.flavor==='fruit'||A.flavor==='floral'?88:30],['الحلاوة',['choc','nut','sweet'].includes(A.flavor)?85:55],['الحموضة',A.acid*24]];
  const im=(src,alt,c)=>`<img src="${src}" alt="${esc(alt)}" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">`;
  const ph=c=>`<span class="ph"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><ellipse cx="24" cy="24" rx="12" ry="17" transform="rotate(30 24 24)"/><path d="M19 12c6 6 4 18 10 24"/></svg><b>${esc(c.r||'')}</b>${c.cty?`<small>${esc(c.cty)}</small>`:''}</span>`;
@@ -556,9 +555,9 @@ function showResult(){
  const card=(x,k)=>{const c=x.c;return `<article class="card crop${k===0?' lead':''}"><div class="pimg">${ph(c)}${im(c.img,c.n+' من '+c.r)}<span class="pct">تطابق ${pct(x.s)}%</span>${k===0?'<span class="best">الأنسب لك</span>':''}</div><div class="bd"><div class="roaster">${esc(c.r)}${kindLb[c.k]?` · ${kindLb[c.k]}`:''}</div><h4>${esc(c.n)}</h4><dl class="facts">${fact('بلد المنشأ',c.cty)}${fact('المنطقة والارتفاع',c.o)}${fact('المعالجة',c.p)}${fact('السلالة',c.v)}</dl><div class="nl">النكهات</div>${c.notes?`<div class="notes">${c.notes.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:`<p class="nonotes">تفاصيل الإيحاءات في صفحة المنتج</p>`}<p class="why">${why(c)}</p><div class="ft">${price(c.pr,c.was)}${c.wt?`<span class="wt">${esc(c.wt)}</span>`:''}<a class="btn btn-gold" href="${c.u}" target="_blank" rel="noopener">اشترِ الآن <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div></div></article>`};
  const mini=x=>{const c=x.c;return `<a class="card mini" href="${c.u}" target="_blank" rel="noopener"><div class="pimg">${ph(c)}${im(c.img,c.n)}<span class="pct">${pct(x.s)}%</span></div><div class="bd"><div class="roaster">${esc(c.r)}${kindLb[c.k]?` · ${kindLb[c.k]}`:''}</div><h4>${esc(c.n)}</h4><div class="mn">${esc((c.notes||[c.cty||'']).slice(0,3).join(' · '))}</div><div class="ft">${price(c.pr,c.was)}<span class="go">عرض المنتج</span></div></div></a>`};
  const tcard=t=>`<article class="card tool"><div class="ti"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[RIC[t.r]||'v']}"/></svg>${t.img?im(t.img,t.n):''}</div><div class="bd"><div class="roaster">${RL[t.role||t.r]||''}</div><h4>${esc(t.n)}</h4><div class="ft">${price(t.pr,t.was)}<a class="btn btn-line" href="${t.u}" target="_blank" rel="noopener">اشترِ الآن</a></div></div></article>`;
- RES={pn,pd,tags:[LB.method[A.method],LB.drink[A.drink]],prof,top:ranked[0]&&ranked[0].c,topPct:ranked[0]&&pct(ranked[0].s)};
+ RES={pn,pd,tags:[LB.method[A.method],LB.style[A.style]],prof,top:ranked[0]&&ranked[0].c,topPct:ranked[0]&&pct(ranked[0].s)};
  const summary=`نتيجتي في اكتشف قهوتك: ${pn}. المحاصيل المرشحة: ${ranked.map(x=>x.c.n).join('، ')}. الأدوات: ${tools.map(t=>t.n).join('، ')}.`;
- $('result').innerHTML=`<div class="top"><div><div class="tags"><span>${LB.method[A.method]}</span><span>${LB.drink[A.drink]}</span></div><div class="eyebrow" style="color:#cdb7a2">شخصيتك في التذوق</div><h2 class="persona">${pn}</h2><p class="lead">${pd}. هذه اختياراتنا لك من نكهة المشروب.</p><button class="btn btn-gold share-top" type="button" data-share>احفظ بطاقتك وشاركها</button></div>
+ $('result').innerHTML=`<div class="top"><div><div class="tags"><span>${LB.method[A.method]}</span><span>${LB.style[A.style]}</span></div><div class="eyebrow" style="color:#cdb7a2">شخصيتك في التذوق</div><h2 class="persona">${pn}</h2><p class="lead">${pd}. هذه اختياراتنا لك من نكهة المشروب.</p><button class="btn btn-gold share-top" type="button" data-share>احفظ بطاقتك وشاركها</button></div>
   <div>${prof.map(p=>`<div class="meter"><span>${p[0]}</span><div class="t"><i data-w="${Math.min(100,p[1])}"></i></div></div>`).join('')}</div></div>
  ${CFG.discount.code?`<div class="disc"><div><b>خصم ${esc(CFG.discount.pct)} لمكمّلي الاختبار</b><span>${esc(CFG.discount.note||'استخدم الكود عند الدفع في متجر نكهة المشروب')}</span></div><code id="discCode" title="اضغط للنسخ">${esc(CFG.discount.code)}</code></div>`:''}
  <h3 class="sub">محاصيل مرشحة لك <small>مرتبة حسب نسبة التطابق</small></h3><div class="cards crops">${ranked.map(card).join('')}</div>
