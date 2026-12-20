@@ -502,21 +502,23 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 .cards.crops .crop h4{font-size:14px!important}.cards.crops .crop .bd,.cards.crops .crop.lead .bd{padding:8px 10px 10px!important}
 .cards.crops .crop .notes span:nth-child(n+2){display:none}
 .cards.crops .crop .ft .price{font-size:15px}.cards.crops .crop .ft .btn{min-height:30px!important;padding:0 9px!important;font-size:12px!important}}
-/* طقم أدواتك: قائمة تحت بعض */
-.cards.tools{grid-template-columns:1fr!important;gap:10px!important;max-width:880px;margin-inline:auto}
-.cards.tools .card.tool{display:grid!important;grid-template-columns:84px minmax(0,1fr);align-items:stretch}
-.cards.tools .ti{height:auto!important;min-height:84px;border-bottom:0!important;border-inline-end:1px solid var(--bd)}
-.cards.tools .ti svg{width:34px!important;height:34px!important}
-.cards.tools .ti img{padding:6px!important}
-.cards.tools .bd{padding:10px 16px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:center}
-.cards.tools .roaster{font-size:12px;grid-column:1}
-.cards.tools h4{font-size:15px!important;line-height:1.45!important;margin:0!important;grid-column:1}
-.cards.tools .ft{grid-column:2;grid-row:1/3;border-top:0!important;padding-top:0!important;margin:0!important;flex-wrap:nowrap!important;gap:12px!important}
-.cards.tools .ft .btn{width:auto!important;margin:0!important;min-height:36px!important;padding:0 14px!important;font-size:13px!important;white-space:nowrap}
-@media(max-width:640px){.cards.tools .card.tool{grid-template-columns:76px minmax(0,1fr)}
-.cards.tools .bd{grid-template-columns:1fr;padding:10px 12px!important}
-.cards.tools h4{font-size:14px!important}
-.cards.tools .ft{grid-column:1;grid-row:auto;margin-top:6px!important}.cards.tools .ft .btn{margin-inline-start:auto!important;min-height:32px!important}}
+/* طقم أدواتك: مربعات مثل المحاصيل */
+.cards.tools{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
+.cards.tools .card.tool{display:flex!important;flex-direction:column!important;min-width:0}
+.cards.tools .ti{height:auto!important;aspect-ratio:1/1;min-height:0!important;background:#fff;display:grid;place-items:center}
+.cards.tools .ti img{inset:14%!important;width:72%!important;height:72%!important;padding:0!important;object-fit:contain}
+.cards.tools .ti svg{width:40px!important;height:40px!important}
+.cards.tools .bd{padding:10px 12px 12px!important;display:flex!important;flex-direction:column;gap:4px!important;flex:1}
+.cards.tools .roaster{order:2;margin:0;font:400 12px/1.5 var(--f);color:#8a7266}
+.cards.tools h4{order:1;font-size:15px!important;line-height:1.35!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cards.tools .ft{order:3;margin-top:auto!important;padding-top:8px!important;flex-wrap:nowrap!important;gap:6px!important;align-items:center}
+.cards.tools .ft .price{font-size:16px}
+.cards.tools .ft .btn{width:auto!important;margin:0!important;margin-inline-start:auto!important;min-height:32px!important;padding:0 10px!important;font-size:12.5px!important;white-space:nowrap}
+.cards.tools .ft .btn svg{display:none}
+@media(max-width:1100px){.cards.tools{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:900px){.cards.tools{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.cards.tools h4{font-size:14px!important}.cards.tools .bd{padding:8px 10px 10px!important}
+.cards.tools .ft .price{font-size:15px}.cards.tools .ft .btn{min-height:30px!important;padding:0 9px!important;font-size:12px!important}}
 /* عدّاد من أكمل الاختبار: بطاقة تحت الدليل */
 .qcount{display:flex;align-items:center;gap:14px;max-width:760px;margin:0 auto;padding:14px 18px;border-radius:18px;background:#fff;border:1px solid #eadfd6;box-shadow:0 14px 30px -26px rgba(68,42,30,.5);color:var(--pdark)}
 .qcount[hidden]{display:none}
