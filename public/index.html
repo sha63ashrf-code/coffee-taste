@@ -26,7 +26,7 @@
 <meta name="claude:search" content="صفحة عربية فاخرة لمتجر قهوة مختصة بعنوان اكتشف قهوتك، بواجهة سينمائية بصور فوتوغرافية دافئة لتحضير القهوة. يجيب الزائر عن أربعة أسئلة في شاشات متتالية بانتقالات ناعمة، فيحصل على شخصية تذوق وترشيح محاصيل وأدوات تحضير من المتجر ووصفة تحضير. تشبه صفحات العلامات الفاخرة واختبارات اختيار القهوة.">
 <link rel="preload" href="fonts/PingARLT-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PingARLT-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-beans-wide2.webp" as="image" fetchpriority="high" media="(min-width:761px)"><link rel="preload" href="img/hero-beans.webp" as="image" fetchpriority="high" media="(max-width:760px)">
+<link rel="preload" href="img/hero-beans.webp" as="image" fetchpriority="high">
 <style>
 /* VOICE: هادئ وفاخر كمحمصة مختصة بعد الغروب، كل كلمة محسوبة
    IDEA: عرض سينمائي يقود الضيف من لقطة التحضير إلى بطاقة تذوق شخصية
@@ -595,6 +595,21 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 @keyframes hvDrop{0%{top:-140%;transform:rotate(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{top:42%;transform:rotate(var(--r));opacity:0}}
 @media(max-width:760px){.hv-st{left:50%;width:max(100cqw,66.667cqh);aspect-ratio:2/3;transform:translate(-50%,-45%)}.hv-bowl,.hv-rain{left:16.28%;top:27.02%;width:68.95%}.hv-rain i{width:calc(var(--s) * .55)}}
 @media (prefers-reduced-motion:reduce){.hv-bowl img{animation:none}.hv-rain{display:none}}
+/* نفس بانر الجوال على الآيباد والكمبيوتر */
+@media(min-width:761px){
+.hero{min-height:0!important;align-items:flex-start}
+.hero .wrap{display:block!important}
+.hv{position:absolute!important;top:72px;left:50%;right:auto;width:min(600px,100%);height:500px;aspect-ratio:auto;transform:translateX(-50%)!important;justify-self:auto}
+.hero.on .hv{transform:translateX(-50%)!important}
+.hv-frame{inset:0;border-radius:0;box-shadow:none;background:transparent;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
+.hv-frame::after{display:block!important;content:"";position:absolute;inset:0;box-shadow:none;background:linear-gradient(to top,var(--heroBg) 0%,rgba(247,243,239,.85) 9%,rgba(247,243,239,0) 30%);z-index:3}
+.hv-st{left:50%;width:max(100cqw,66.667cqh);aspect-ratio:2/3;transform:translate(-50%,-45%)}
+.hv-bowl,.hv-rain{left:16.28%;top:27.02%;width:68.95%}
+.hv-rain i{width:calc(var(--s) * .55)}
+.hero .txt{max-width:640px!important;margin-inline:auto!important;text-align:center;padding-block:470px 48px!important}
+.hero .kick{justify-content:center}.hero .txt p{margin-inline:auto}
+.hero h1{font-size:clamp(30px,3.4vw,44px)!important}
+}
 </style>
 </head>
 <body>
@@ -618,7 +633,7 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
    <div class="hv-ring" aria-hidden="true"></div>
    <div class="hv-frame">
     <div class="hv-st">
-     <picture><source media="(min-width:761px)" srcset="img/hero-beans-wide2.webp" width="2400" height="1200"><img class="hv-vid" src="img/hero-beans.webp" alt="" width="1024" height="1536" fetchpriority="high"></picture>
+     <picture><img class="hv-vid" src="img/hero-beans.webp" alt="" width="1024" height="1536" fetchpriority="high"></picture>
      <div class="hv-bowl"><img src="img/hero-bowl.webp" alt="" width="706" height="706"></div>
      <div class="hv-rain"><i style="--x:22%;--d:0s;--s:11%;--r:240deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:52%;--d:0.35s;--s:13%;--r:-200deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:38%;--d:0.7s;--s:10%;--r:300deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:64%;--d:1.05s;--s:12%;--r:-260deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:30%;--d:1.4s;--s:14%;--r:200deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:58%;--d:1.75s;--s:10.5%;--r:-300deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:44%;--d:2.1s;--s:12.5%;--r:280deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:70%;--d:2.45s;--s:11%;--r:-220deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i></div>
     </div>
