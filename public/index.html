@@ -26,7 +26,7 @@
 <meta name="claude:search" content="صفحة عربية فاخرة لمتجر قهوة مختصة بعنوان اكتشف قهوتك، بواجهة سينمائية بصور فوتوغرافية دافئة لتحضير القهوة. يجيب الزائر عن أربعة أسئلة في شاشات متتالية بانتقالات ناعمة، فيحصل على شخصية تذوق وترشيح محاصيل وأدوات تحضير من المتجر ووصفة تحضير. تشبه صفحات العلامات الفاخرة واختبارات اختيار القهوة.">
 <link rel="preload" href="fonts/PingARLT-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PingARLT-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-video-poster.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/hero-beans.webp" as="image" fetchpriority="high">
 <style>
 /* VOICE: هادئ وفاخر كمحمصة مختصة بعد الغروب، كل كلمة محسوبة
    IDEA: عرض سينمائي يقود الضيف من لقطة التحضير إلى بطاقة تذوق شخصية
@@ -465,6 +465,11 @@ body{background:#fff;color:var(--ink)}
 .hero .txt{padding-block:calc(min(66vh,560px) - 34px) 56px!important;text-align:center}
 .hero .kick{justify-content:center}.hero .txt p{margin-inline:auto}
 }
+/* صورة البن بدل الفيديو */
+.hv-frame{background:#d9c7b4}
+.hv-frame::after{background:none}
+.hv-vid{object-position:50% 46%}
+@media(max-width:760px){.hv-vid{object-position:50% 44%}.hv-frame::after{background:linear-gradient(to top,var(--heroBg) 0%,rgba(247,243,239,.85) 9%,rgba(247,243,239,0) 30%)}}
 </style>
 </head>
 <body>
@@ -486,12 +491,8 @@ body{background:#fff;color:var(--ink)}
   <div class="hv">
    <div class="hv-ring" aria-hidden="true"></div>
    <div class="hv-frame">
-    <video class="hv-vid" id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-video-poster.webp" width="720" height="1280" aria-hidden="true" disablepictureinpicture disableremoteplayback>
-     <source src="img/hero-video.webm" type="video/webm">
-     <source src="img/hero-video.mp4" type="video/mp4">
-    </video>
+    <img class="hv-vid" src="img/hero-beans.webp" alt="" width="1024" height="1536" fetchpriority="high">
    </div>
-   <button class="hv-pp" id="heroPP" type="button" aria-label="إيقاف المقطع مؤقتاً"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
   </div>
  </div>
  <a class="cue" href="#about" aria-label="انتقل إلى الأسفل"><span></span>اكتشف المزيد</a>
@@ -603,15 +604,6 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* بانر الفيديو */
-(()=>{const v=$('heroVid'),b=$('heroPP');if(!v)return;let user=false;
-const set=p=>{b.classList.toggle('paused',p);b.setAttribute('aria-label',p?'تشغيل المقطع':'إيقاف المقطع مؤقتاً')};
-const play=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>set(true))};
-if(reduce){v.removeAttribute('autoplay');v.pause();set(true);user=true}
-v.addEventListener('play',()=>set(false));v.addEventListener('pause',()=>set(true));
-b.addEventListener('click',()=>{if(v.paused){user=false;play()}else{user=true;v.pause()}});
-new IntersectionObserver(es=>es.forEach(e=>{if(user)return;e.isIntersecting?play():v.pause()}),{threshold:.05}).observe(v);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!user)play()});})();
 /* الاختبار */
 function optHTML(q,o,n){
  const on=A[q.k]===o[0];
