@@ -477,6 +477,8 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 .res .top .share-top{margin-top:12px;min-height:40px!important;padding:0 18px!important;font-size:14px!important}
 .res .top .meter{margin:8px 0!important;font-size:13.5px!important;gap:12px}
 @media(max-width:700px){.res .top{padding:16px!important;gap:10px!important}.persona{font-size:24px!important}.res .lead{font-size:13.5px!important}.res .top .share-top{width:100%}}
+/* عناوين المحاصيل باللون الأحمر */
+.res h3.sub.hot{color:#b3262b!important}.res h3.sub.hot small{color:#9a7f73}
 /* المحاصيل المرشحة: مربعات بعبارات مختصرة */
 .cards.crops .crop .notes{display:none!important}
 .cards.crops .crop .tn{margin:0;font:400 12px/1.6 var(--f);color:#8a7266}
@@ -899,8 +901,8 @@ function kit(){
 function showResult(){
  const home=A.method==='home';
  const all=C.map(c=>({c,s:score(c)})).sort((a,b)=>b.s-a.s),seen=new Set(),uniq=[];
- for(const x of all){const key=x.c.r+'|'+x.c.n;if(seen.has(key))continue;seen.add(key);uniq.push(x);if(uniq.length>=9)break}
- const ranked=uniq.slice(0,4),more=uniq.slice(4,10);
+ for(const x of all){const key=x.c.r+'|'+x.c.n;if(seen.has(key))continue;seen.add(key);uniq.push(x);if(uniq.length>=12)break}
+ const ranked=uniq.slice(0,4),more=uniq.slice(4,12);
  const pct=s=>Math.max(55,Math.min(98,Math.round(s/MAX*100)));
  const tools=kit();
  const [pn,pd]=PER[A.flavor];
@@ -919,9 +921,9 @@ function showResult(){
  $('result').innerHTML=`<button class="rback" type="button" data-home><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5h3v5H18V9.5"/></svg>الصفحة الرئيسية</button><div class="top"><div><div class="tags"><span>${LB.method[A.method]}</span><span>${LB.style[A.style]}</span></div><div class="eyebrow">شخصيتك في التذوق</div><h2 class="persona">${pn}</h2><p class="lead">${pd}. هذه اختياراتنا لك من نكهة المشروب.</p><button class="btn btn-gold share-top" type="button" data-share>احفظ بطاقتك وشاركها</button></div>
   <div>${prof.map(p=>`<div class="meter"><span>${p[0]}</span><div class="t"><i data-w="${Math.min(100,p[1])}"></i></div></div>`).join('')}</div></div>
  ${CFG.discount.code?`<div class="disc"><div><b>خصم ${esc(CFG.discount.pct)} لمكمّلي الاختبار</b><span>${esc(CFG.discount.note||'استخدم الكود عند الدفع في متجر نكهة المشروب')}</span></div><code id="discCode" title="اضغط للنسخ">${esc(CFG.discount.code)}</code></div>`:''}
- ${home?`<h3 class="sub">مكائن القهوة المناسبة لك <small>من مكائن نكهة المشروب</small></h3><div class="cards crops">${M.map(mcard).join('')}</div>`:`<h3 class="sub">${A.method==='drip'?'أظرف القهوة المرشحة لك':'محاصيل مرشحة لك'} <small>مرتبة حسب نسبة التطابق</small></h3><div class="cards crops">${ranked.map(card).join('')}</div>
- <h3 class="sub">محاصيل أخرى قريبة من ذوقك <small>${A.method==='drip'?`من ${C.filter(c=>c.k==='d').length} نوع أظرف في المتجر`:`من ${C.length} منتج متوفر في المتجر`}</small></h3><div class="cards minis">${more.map(mini).join('')}</div>`}
- <h3 class="sub">طقم أدواتك <small>اخترناه من ${T.length} أداة حسب طريقتك ومستواك</small></h3><div class="cards tools">${tools.map(tcard).join('')}</div>
+ ${home?`<h3 class="sub">مكائن القهوة المناسبة لك <small>من مكائن نكهة المشروب</small></h3><div class="cards crops">${M.map(mcard).join('')}</div>`:`<h3 class="sub hot">${A.method==='drip'?'أظرف القهوة المرشحة لك':'محاصيل مرشحة لك'} <small>مرتبة حسب نسبة التطابق</small></h3><div class="cards crops">${ranked.map(card).join('')}</div>
+ <h3 class="sub hot">${A.method==='drip'?'أظرف قريبة من ذائقتك':'محاصيل قريبة من ذائقتك'}</h3><div class="cards crops more">${more.map(x=>card(x,-1)).join('')}</div>`}
+ <h3 class="sub">طقم أدواتك</h3><div class="cards tools">${tools.map(tcard).join('')}</div>
  <h3 class="sub">وصفتك لأول كوب</h3><div class="recipe">${recipe().map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
  <div class="acts"><button class="btn btn-gold" type="button" data-share>احفظ بطاقتك وشاركها</button><a class="btn btn-brand" href="https://drinks-aroma.com/" target="_blank" rel="noopener">اطلب عبر المتجر الإلكتروني</a><button class="btn btn-line" type="button" id="copy">انسخ النتيجة</button><button class="btn btn-line" type="button" id="again">أعد الاختبار</button><button class="btn btn-line rhome" type="button" data-home><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5h3v5H18V9.5"/></svg>الرجوع للصفحة الرئيسية</button><span class="toast" id="toast" role="status"></span></div>
  `;
