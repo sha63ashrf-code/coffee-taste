@@ -640,6 +640,16 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 .hv-rain i{width:calc(var(--s) * .6)!important}
 .hero .txt{max-width:760px!important;padding-block:calc(clamp(360px,38vw,540px) + 10px) 44px!important}
 }
+/* البانر واضح بدون تلاشي أبيض، والخلفية بلون الرمل */
+.hv-frame::after{display:none!important}
+.hero{background:#d8c7b4!important}
+.hv{--hvb:#8e745b}
+.hv::after{content:"";position:absolute;left:0;right:0;top:100%;height:90px;background:linear-gradient(to bottom,var(--hvb),#d8c7b4);pointer-events:none}
+@media(min-width:761px){.hv{--hvb:#b09479}}
+.hv{background:var(--hvb)}
+.hv-frame{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 46px)!important;mask-image:linear-gradient(to top,transparent 0,#000 46px)!important}
+@media(max-width:760px){.hero .txt{padding-block:calc(min(46vh,380px) + 18px) 40px!important}}
+.hero .kick{color:#5a3f31}.hero .kick::before,.hero .kick::after{background:#8a6f5f}.hero p{color:#4e3b31}
 </style>
 </head>
 <body>
