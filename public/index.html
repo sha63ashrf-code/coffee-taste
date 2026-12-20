@@ -26,7 +26,7 @@
 <meta name="claude:search" content="صفحة عربية فاخرة لمتجر قهوة مختصة بعنوان اكتشف قهوتك، بواجهة سينمائية بصور فوتوغرافية دافئة لتحضير القهوة. يجيب الزائر عن أربعة أسئلة في شاشات متتالية بانتقالات ناعمة، فيحصل على شخصية تذوق وترشيح محاصيل وأدوات تحضير من المتجر ووصفة تحضير. تشبه صفحات العلامات الفاخرة واختبارات اختيار القهوة.">
 <link rel="preload" href="fonts/PingARLT-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PingARLT-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-espresso.webp" as="image">
+<link rel="preload" href="img/hero-video-poster.webp" as="image" fetchpriority="high">
 <style>
 /* VOICE: هادئ وفاخر كمحمصة مختصة بعد الغروب، كل كلمة محسوبة
    IDEA: عرض سينمائي يقود الضيف من لقطة التحضير إلى بطاقة تذوق شخصية
@@ -442,6 +442,29 @@ body{background:#fff;color:var(--ink)}
 /* نافذة البطاقة تبقى داكنة */
 .cardm .btn-line{color:var(--cream);border-color:rgba(246,239,231,.3);background:transparent}
 .cardm .btn-line:hover{background:rgba(255,255,255,.06)}
+/* ===== بانر الفيديو الرئيسي ===== */
+.hv{position:relative;justify-self:end;width:min(34vw,430px,calc((100svh - 190px) * .64));aspect-ratio:9/14;opacity:0;transform:translateY(26px) scale(.98);transition:opacity 1.2s var(--ease) .25s,transform 1.4s var(--ease) .25s}
+.hero.on .hv{opacity:1;transform:none}
+.hv-frame{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;background:#1d2a2a;box-shadow:0 40px 80px -36px rgba(43,26,18,.55),0 18px 36px -24px rgba(43,26,18,.4);isolation:isolate}
+.hv-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);background:linear-gradient(to top,rgba(43,26,18,.28),transparent 30%);pointer-events:none}
+.hv-vid{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.hv-ring{position:absolute;inset:-14px;border-radius:999px 999px 34px 34px;border:1px solid #cdb9a8;transform:translate(-22px,22px);pointer-events:none}
+.hv::before{content:"";position:absolute;inset:8% -18% -6% 10%;background:radial-gradient(closest-side,rgba(144,118,106,.22),transparent);z-index:-1;filter:blur(10px)}
+.hv-pp{position:absolute;bottom:16px;inset-inline-start:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(43,26,18,.38);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .25s,transform .25s;z-index:2}
+.hv-pp:hover{background:rgba(43,26,18,.6);transform:scale(1.06)}.hv-pp:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hv-pp .i-play{display:none}.hv-pp.paused .i-play{display:block}.hv-pp.paused .i-pause{display:none}
+@media(min-width:761px){.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,72px)}.hero .txt{padding-block:48px}.hero{min-height:min(100svh,940px)}}
+@media(max-width:760px){
+.hero{min-height:0;align-items:flex-start}.hero::after{display:none}
+.hv{position:absolute;top:72px;inset-inline:0;width:auto;justify-self:stretch;height:min(66vh,560px);aspect-ratio:auto;transform:none;transition:opacity 1s var(--ease)}
+.hv-frame{border-radius:0;box-shadow:none}
+.hv-frame::after{box-shadow:none;background:linear-gradient(to top,var(--heroBg) 0%,rgba(247,243,239,.85) 9%,rgba(247,243,239,0) 30%)}
+.hv-vid{object-position:50% 62%}
+.hv-ring,.hv::before{display:none}
+.hv-pp{top:14px;bottom:auto;inset-inline-start:auto;inset-inline-end:14px;width:34px;height:34px}
+.hero .txt{padding-block:calc(min(66vh,560px) - 34px) 56px!important;text-align:center}
+.hero .kick{justify-content:center}.hero .txt p{margin-inline:auto}
+}
 </style>
 </head>
 <body>
@@ -453,13 +476,22 @@ body{background:#fff;color:var(--ink)}
 </div></header>
 
 <section class="hero" id="hero">
- <div class="ph" aria-hidden="true"><img src="img/hero-espresso.webp" alt="" data-par="0.18" width="1300" height="867" fetchpriority="high"></div>
  <div class="wrap" style="width:100%">
   <div class="txt seq">
    <div class="kick">تجربة تذوّق شخصية</div>
    <h1>اكتشف قهوتك</h1>
    <p>كل ذوق له حكاية… دعنا نكتشف المحصول الذي يشبهك.</p>
    <div><a class="btn btn-brand" href="#quiz">ابدأ الاختبار <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+  </div>
+  <div class="hv">
+   <div class="hv-ring" aria-hidden="true"></div>
+   <div class="hv-frame">
+    <video class="hv-vid" id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-video-poster.webp" width="720" height="1280" aria-hidden="true" disablepictureinpicture disableremoteplayback>
+     <source src="img/hero-video.webm" type="video/webm">
+     <source src="img/hero-video.mp4" type="video/mp4">
+    </video>
+   </div>
+   <button class="hv-pp" id="heroPP" type="button" aria-label="إيقاف المقطع مؤقتاً"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
   </div>
  </div>
  <a class="cue" href="#about" aria-label="انتقل إلى الأسفل"><span></span>اكتشف المزيد</a>
@@ -571,6 +603,15 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+/* بانر الفيديو */
+(()=>{const v=$('heroVid'),b=$('heroPP');if(!v)return;let user=false;
+const set=p=>{b.classList.toggle('paused',p);b.setAttribute('aria-label',p?'تشغيل المقطع':'إيقاف المقطع مؤقتاً')};
+const play=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>set(true))};
+if(reduce){v.removeAttribute('autoplay');v.pause();set(true);user=true}
+v.addEventListener('play',()=>set(false));v.addEventListener('pause',()=>set(true));
+b.addEventListener('click',()=>{if(v.paused){user=false;play()}else{user=true;v.pause()}});
+new IntersectionObserver(es=>es.forEach(e=>{if(user)return;e.isIntersecting?play():v.pause()}),{threshold:.05}).observe(v);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!user)play()});})();
 /* الاختبار */
 function optHTML(q,o,n){
  const on=A[q.k]===o[0];
