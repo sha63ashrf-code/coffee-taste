@@ -461,6 +461,15 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 .fgrid b{font-size:16.5px!important;margin-bottom:2px!important}
 .fgrid p{font-size:13.5px!important;line-height:1.65!important}
 @media(max-width:820px){.fgrid>div{padding:12px 14px!important}}
+/* عن التجربة: مضغوط */
+.intro{padding:clamp(32px,4vw,52px) 0 clamp(52px,5.5vw,72px)!important}
+.intro .eyebrow{margin-bottom:6px}.intro .h2{font-size:clamp(20px,2.4vw,28px)!important}
+.intro p{font-size:14.5px!important;line-height:1.75!important;margin-top:10px!important}
+@media(min-width:821px){.intro .wrap{gap:clamp(24px,3vw,44px)!important}.duo{max-width:360px!important}}
+@media(max-width:820px){.intro .wrap{gap:18px!important}.duo{max-width:300px!important;gap:8px!important}.intro p{font-size:13.5px!important}}
+/* رابط الصفحة الرئيسية */
+.nav a.home{display:inline-flex!important;align-items:center;gap:6px}
+@media(max-width:760px){.nav a.home{padding:8px 10px;font-size:14px}}
 /* نافذة البطاقة تبقى داكنة */
 .cardm .btn-line{color:var(--cream);border-color:rgba(246,239,231,.3);background:transparent}
 .cardm .btn-line:hover{background:rgba(255,255,255,.06)}
@@ -518,7 +527,7 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
  <a class="brand" href="https://drinks-aroma.com/" aria-label="نكهة المشروب، الصفحة الرئيسية للمتجر">
   <img src="logo.webp" alt="شعار نكهة المشروب" width="274" height="198">
  </a>
- <nav class="nav" aria-label="روابط الصفحة"><a href="#about">التجربة</a><a href="#features">المزايا</a><a href="https://drinks-aroma.com/">المتجر</a><a class="btn btn-brand" href="#quiz">ابدأ الاختبار</a></nav>
+ <nav class="nav" aria-label="روابط الصفحة"><a class="home" id="homeLink" href="#hero"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5h3v5H18V9.5"/></svg>الرئيسية</a><a href="#about">التجربة</a><a href="#features">المزايا</a><a href="https://drinks-aroma.com/">المتجر</a><a class="btn btn-brand" href="#quiz">ابدأ الاختبار</a></nav>
 </div></header>
 
 <section class="hero" id="hero">
@@ -854,6 +863,7 @@ async function openCard(){
  const can=navigator.canShare&&navigator.canShare({files:[file]});sh.hidden=!can;
  sh.onclick=()=>{track('share_card_share');navigator.share({files:[file],title:'اكتشف قهوتك',text:'شخصيتي في التذوق: '+RES.pn+'\nاكتشف قهوتك أنت: '+location.origin}).catch(()=>{})};
 }
+$('homeLink').onclick=e=>{e.preventDefault();for(const k in A)delete A[k];started=false;$('result').style.display='none';$('quizBox').style.display='block';paint();try{sessionStorage.removeItem(SK);sessionStorage.removeItem(SK+'-y')}catch(_){}if($('cardm'))$('cardm').hidden=true;history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cardm'))$('cardm').hidden=true});
 $('result').addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;if(a.href.includes('drinks-aroma.com'))track('store_click',{item:(a.closest('.card')?.querySelector('h4')?.textContent||'').trim()});else if(a.href.includes('wa.me'))track('whatsapp_click')});
 /* البقاء في نفس المكان بعد تحديث الصفحة */
