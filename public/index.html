@@ -452,6 +452,15 @@ body{background:#fff;color:var(--ink)}
 footer{background:linear-gradient(115deg,#cdbca9 0%,#d9c9b8 45%,#e6d9cb 100%)!important}
 footer .base{border-top-color:rgba(68,42,30,.18)!important}
 footer .soc a{border-color:rgba(68,42,30,.28)!important}
+/* لماذا هذه التجربة: مضغوط */
+.feat{padding:clamp(40px,5vw,64px) 0 clamp(40px,5vw,60px)!important}
+.feat .eyebrow{margin-bottom:6px}.feat .h2{font-size:clamp(20px,2.4vw,28px)!important;max-width:none}
+.fgrid{margin-top:20px!important;border-radius:16px}
+.fgrid>div{padding:16px 18px!important;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start}
+.fgrid svg{width:30px!important;height:30px!important;margin:2px 0 0!important;grid-row:span 2}
+.fgrid b{font-size:16.5px!important;margin-bottom:2px!important}
+.fgrid p{font-size:13.5px!important;line-height:1.65!important}
+@media(max-width:820px){.fgrid>div{padding:12px 14px!important}}
 /* نافذة البطاقة تبقى داكنة */
 .cardm .btn-line{color:var(--cream);border-color:rgba(246,239,231,.3);background:transparent}
 .cardm .btn-line:hover{background:rgba(255,255,255,.06)}
