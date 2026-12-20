@@ -15,14 +15,14 @@
 <meta property="og:title" content="قهوتك لها حكاية.. اكتشفها | نكهة المشروب">
 <meta property="og:description" content="اختبار تذوّق تفاعلي من نكهة المشروب: أجب عن أربعة أسئلة واكتشف محاصيل القهوة وأدوات التحضير المناسبة لذوقك، مع وصفة تحضير خاصة بك.">
 <meta property="og:url" content="%SITE_URL%/">
-<meta property="og:image" content="%SITE_URL%/og-beans2.jpg">
+<meta property="og:image" content="%SITE_URL%/og-beans3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="قهوتك لها حكاية.. اكتشفها، تجربة تذوّق شخصية من نكهة المشروب">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="قهوتك لها حكاية.. اكتشفها | نكهة المشروب">
 <meta name="twitter:description" content="اختبار تذوّق تفاعلي من نكهة المشروب: أجب عن أربعة أسئلة واكتشف محاصيل القهوة وأدوات التحضير المناسبة لذوقك، مع وصفة تحضير خاصة بك.">
-<meta name="twitter:image" content="%SITE_URL%/og-beans2.jpg">
+<meta name="twitter:image" content="%SITE_URL%/og-beans3.jpg">
 <meta name="claude:search" content="صفحة عربية فاخرة لمتجر قهوة مختصة بعنوان اكتشف قهوتك، بواجهة سينمائية بصور فوتوغرافية دافئة لتحضير القهوة. يجيب الزائر عن أربعة أسئلة في شاشات متتالية بانتقالات ناعمة، فيحصل على شخصية تذوق وترشيح محاصيل وأدوات تحضير من المتجر ووصفة تحضير. تشبه صفحات العلامات الفاخرة واختبارات اختيار القهوة.">
 <link rel="preload" href="fonts/PingARLT-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PingARLT-Light.woff2" as="font" type="font/woff2" crossorigin>
@@ -958,7 +958,7 @@ async function drawCard(){
  try{await Promise.all(['700 120px PingARLT','400 40px PingARLT','500 40px PingARLT','600 40px PingARLT'].map(f=>document.fonts.load(f,'اكتشف قهوتك 123')))}catch(e){}
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  x.fillStyle='#1e1612';x.fillRect(0,0,W,H);
- try{const hm=await loadImg('img/card-beans2.webp');x.drawImage(hm,0,0,W,900)}catch(e){}
+ try{const hm=await loadImg('img/card-beans3.webp');x.drawImage(hm,0,0,W,900)}catch(e){}
  try{const lg=await loadImg('logo.webp');const lw=170,lh=lw*lg.height/lg.width,lx=W-48-lw-44;x.fillStyle='rgba(246,242,238,.96)';rr(x,lx,40,lw+44,lh+30,22);x.fill();x.drawImage(lg,lx+22,55,lw,lh)}catch(e){}
  x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
  x.font='400 42px PingARLT, sans-serif';x.fillStyle='#cdb7a2';x.fillText('شخصيتي في التذوق',W/2,965);
@@ -983,12 +983,12 @@ async function openCard(){
  if(!RES)return;track('share_card_open');
  let m=$('cardm');
  if(!m){m=document.createElement('div');m.className='cardm';m.id='cardm';m.setAttribute('role','dialog');m.setAttribute('aria-label','بطاقة نتيجتك');
-  m.innerHTML='<div class="cardm-in"><span class="wait" id="cmWait">نجهّز بطاقتك…</span><img id="cmImg" alt="بطاقة نتيجتك" hidden><p id="cmHint">شاركها في الستوري، أو احفظها في صورك. على الآيفون تقدر تضغط مطوّلاً على الصورة ثم «حفظ في الصور».</p><div class="row"><button class="btn btn-gold" type="button" id="cmShare">شارك بطاقتك</button><a class="btn btn-line" id="cmSave" download="بطاقة-قهوتي.png" href="#">حفظ الصورة</a><button class="btn btn-line" type="button" id="cmClose">إغلاق</button></div></div>';
+  m.innerHTML='<div class="cardm-in"><span class="wait" id="cmWait">نجهّز بطاقتك…</span><img id="cmImg" alt="بطاقة نتيجتك" hidden><p id="cmHint">شاركها في الستوري، أو احفظها في صورك. على الآيفون تقدر تضغط مطوّلاً على الصورة ثم «حفظ في الصور».</p><div class="row"><button class="btn btn-gold" type="button" id="cmShare">شارك بطاقتك</button><a class="btn btn-line" id="cmSave" download="بطاقة-قهوتي.jpg" href="#">حفظ الصورة</a><button class="btn btn-line" type="button" id="cmClose">إغلاق</button></div></div>';
   document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});$('cmClose').onclick=()=>m.hidden=true}
  m.hidden=false;$('cmImg').hidden=true;$('cmWait').hidden=false;
- const cv=await drawCard();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const url=URL.createObjectURL(blob);
+ const cv=await drawCard();const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.95));const url=URL.createObjectURL(blob);
  $('cmImg').src=url;$('cmImg').hidden=false;$('cmWait').hidden=true;$('cmSave').href=url;$('cmSave').onclick=()=>track('share_card_save');
- const file=new File([blob],'my-coffee.png',{type:'image/png'});const sh=$('cmShare');
+ const file=new File([blob],'my-coffee.jpg',{type:'image/jpeg'});const sh=$('cmShare');
  const can=navigator.canShare&&navigator.canShare({files:[file]});sh.hidden=!can;
  sh.onclick=()=>{track('share_card_share');navigator.share({files:[file],title:'قهوتك لها حكاية.. اكتشفها',text:'شخصيتي في التذوق: '+RES.pn+'\nاكتشف قهوتك أنت: '+location.origin}).catch(()=>{})};
 }
