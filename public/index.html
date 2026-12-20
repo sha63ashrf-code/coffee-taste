@@ -520,14 +520,15 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 .cards.tools .bd{grid-template-columns:1fr;padding:10px 12px!important}
 .cards.tools h4{font-size:14px!important}
 .cards.tools .ft{grid-column:1;grid-row:auto;margin-top:6px!important}.cards.tools .ft .btn{margin-inline-start:auto!important;min-height:32px!important}}
-/* عدّاد من أكمل الاختبار */
-.qcount{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(106,80,68,.18);box-shadow:0 10px 26px -18px rgba(68,42,30,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--pdark)}
+/* عدّاد من أكمل الاختبار: بطاقة تحت الدليل */
+.qcount{display:flex;align-items:center;gap:14px;max-width:760px;margin:12px auto 0;padding:14px 18px;border-radius:18px;background:#fff;border:1px solid #eadfd6;box-shadow:0 14px 30px -26px rgba(68,42,30,.5);color:var(--pdark)}
 .qcount[hidden]{display:none}
-.qc-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff}.qc-ic svg{width:17px;height:17px}
-.qcount b{font:700 20px/1 var(--f);letter-spacing:.02em;font-variant-numeric:tabular-nums;direction:ltr}
-.qc-lb{font:500 14px var(--f);color:#6a5044}
+.qc-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--primary);color:#fff;display:grid;place-items:center}.qc-ic svg{width:26px;height:26px}
+.qcount b{display:block;font:700 22px/1.3 var(--f);color:var(--pdark)}
+#qcNum{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.qc-lb{display:block;font:400 14px/1.6 var(--f);color:#7a6255}
 .qcount.in{animation:qcIn .8s var(--ease,ease) both}@keyframes qcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(max-width:640px){.qcount{margin-top:14px;padding:6px 14px 6px 10px;gap:8px}.qc-ic{width:26px;height:26px}.qcount b{font-size:17px}.qc-lb{font-size:13px}}
+@media(max-width:640px){.qcount{padding:14px;gap:12px}.qc-ic{width:42px;height:42px}.qcount b{font-size:19px}.qc-lb{font-size:13px}}
 /* الدليل بدل قسم المزايا */
 .feat.guide{padding:clamp(28px,4vw,44px) 0 clamp(52px,6vw,72px)!important}
 .gd{display:flex;align-items:center;gap:16px;max-width:760px;margin:0 auto;padding:16px 20px;border:1px solid #eadfd6;border-radius:18px;background:#fff;color:var(--pdark);text-decoration:none;box-shadow:0 14px 30px -26px rgba(68,42,30,.5);transition:border-color .3s,box-shadow .3s,transform .3s}
@@ -653,7 +654,6 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
    <h1>قهوتك لها حكاية.. اكتشفها</h1>
    <p>كل ذوق له حكاية… دعنا نكتشف المحصول الذي يشبهك.</p>
    <div><a class="btn btn-brand" id="heroStart" href="#quiz">ابدأ الاختبار <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
-   <div class="qcount" id="qcount" hidden aria-live="polite"><span class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/></svg></span><b id="qcNum">0</b><span class="qc-lb">عميل اكتشف قهوته معنا</span></div>
   </div>
   <div class="hv">
    <div class="hv-ring" aria-hidden="true"></div>
@@ -700,6 +700,7 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
    <span class="gd-tx"><b>الدليل</b><span>مقالات ونصائح عن القهوة المختصة وطرق تحضيرها</span></span>
    <span class="gd-go">اقرأ الدليل <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
   </a>
+  <div class="qcount" id="qcount" hidden aria-live="polite"><div class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/></svg></div><div><b><span id="qcNum">0</span> عميل</b><span class="qc-lb">اكتشفوا قهوتهم المفضلة من خلال هذا الاختبار</span></div></div>
  </div>
 </section>
 
