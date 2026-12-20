@@ -539,6 +539,11 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 @media(max-width:640px){.gd{padding:14px;gap:12px;flex-wrap:wrap}.gd-ic{width:42px;height:42px}.gd-tx b{font-size:17px}.gd-tx span{font-size:13px}.gd-go{width:100%;justify-content:center}}
 /* صورتا «عن التجربة» بعرض الشاشة في الجوال والآيباد */
 @media(max-width:820px){.intro .duo{max-width:none!important;width:100%!important;margin-inline:0!important;justify-self:stretch!important;gap:10px!important}}
+/* الرجوع للصفحة الرئيسية من النتيجة */
+.rback{display:flex;align-items:center;gap:6px;margin:0 auto 12px;max-width:880px;width:100%;background:none;border:0;padding:4px 2px;font:500 14px var(--f);color:var(--primary);cursor:pointer}
+.rback:hover{color:var(--pdark);text-decoration:underline}
+.rhome{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:640px){.rhome{width:100%;justify-content:center}}
 /* رابط الصفحة الرئيسية */
 .nav a.home{display:inline-flex!important;align-items:center;gap:6px}
 @media(max-width:760px){.nav a.home{padding:8px 10px;font-size:14px}}
@@ -910,14 +915,14 @@ function showResult(){
  const mcard=(m,k)=>`<article class="card crop machine lead"><div class="pimg">${ph(m)}${im(m.img,m.n)}${m.out?'<span class="best soldout">نفدت الكمية حالياً</span>':k===0?'<span class="best">الأنسب لك</span>':''}</div><div class="bd"><div class="roaster">${esc(m.r)}</div><h4>${esc(m.n)}</h4><p class="why">${esc(m.d)}</p><div class="ft">${price(m.pr)}<a class="btn btn-gold" href="${m.u}" target="_blank" rel="noopener">${m.out?'أعلمني عند التوفر':'اشترِ الآن'} ${svg('M19 12H5M11 6l-6 6 6 6',16,1.6)}</a></div></div></article>`;
  RES={pn,pd,tags:[LB.method[A.method],LB.style[A.style]],prof,top:home?{n:M[0].n,r:M[0].r}:ranked[0]&&ranked[0].c,topPct:home?0:ranked[0]&&pct(ranked[0].s),topLb:home?'مكينتي المقترحة':'محصولي الأنسب'};
  const summary=`نتيجتي في اكتشف قهوتك: ${pn}. ${home?'المكائن المقترحة: '+M.map(m=>m.n).join('، '):'المحاصيل المرشحة: '+ranked.map(x=>x.c.n).join('، ')}. الأدوات: ${tools.map(t=>t.n).join('، ')}.`;
- $('result').innerHTML=`<div class="top"><div><div class="tags"><span>${LB.method[A.method]}</span><span>${LB.style[A.style]}</span></div><div class="eyebrow">شخصيتك في التذوق</div><h2 class="persona">${pn}</h2><p class="lead">${pd}. هذه اختياراتنا لك من نكهة المشروب.</p><button class="btn btn-gold share-top" type="button" data-share>احفظ بطاقتك وشاركها</button></div>
+ $('result').innerHTML=`<button class="rback" type="button" data-home><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5h3v5H18V9.5"/></svg>الصفحة الرئيسية</button><div class="top"><div><div class="tags"><span>${LB.method[A.method]}</span><span>${LB.style[A.style]}</span></div><div class="eyebrow">شخصيتك في التذوق</div><h2 class="persona">${pn}</h2><p class="lead">${pd}. هذه اختياراتنا لك من نكهة المشروب.</p><button class="btn btn-gold share-top" type="button" data-share>احفظ بطاقتك وشاركها</button></div>
   <div>${prof.map(p=>`<div class="meter"><span>${p[0]}</span><div class="t"><i data-w="${Math.min(100,p[1])}"></i></div></div>`).join('')}</div></div>
  ${CFG.discount.code?`<div class="disc"><div><b>خصم ${esc(CFG.discount.pct)} لمكمّلي الاختبار</b><span>${esc(CFG.discount.note||'استخدم الكود عند الدفع في متجر نكهة المشروب')}</span></div><code id="discCode" title="اضغط للنسخ">${esc(CFG.discount.code)}</code></div>`:''}
  ${home?`<h3 class="sub">مكائن القهوة المناسبة لك <small>من مكائن نكهة المشروب</small></h3><div class="cards crops">${M.map(mcard).join('')}</div>`:`<h3 class="sub">${A.method==='drip'?'أظرف القهوة المرشحة لك':'محاصيل مرشحة لك'} <small>مرتبة حسب نسبة التطابق</small></h3><div class="cards crops">${ranked.map(card).join('')}</div>
  <h3 class="sub">محاصيل أخرى قريبة من ذوقك <small>${A.method==='drip'?`من ${C.filter(c=>c.k==='d').length} نوع أظرف في المتجر`:`من ${C.length} منتج متوفر في المتجر`}</small></h3><div class="cards minis">${more.map(mini).join('')}</div>`}
  <h3 class="sub">طقم أدواتك <small>اخترناه من ${T.length} أداة حسب طريقتك ومستواك</small></h3><div class="cards tools">${tools.map(tcard).join('')}</div>
  <h3 class="sub">وصفتك لأول كوب</h3><div class="recipe">${recipe().map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
- <div class="acts"><button class="btn btn-gold" type="button" data-share>احفظ بطاقتك وشاركها</button><a class="btn btn-brand" href="https://drinks-aroma.com/" target="_blank" rel="noopener">اطلب عبر المتجر الإلكتروني</a><button class="btn btn-line" type="button" id="copy">انسخ النتيجة</button><button class="btn btn-line" type="button" id="again">أعد الاختبار</button><span class="toast" id="toast" role="status"></span></div>
+ <div class="acts"><button class="btn btn-gold" type="button" data-share>احفظ بطاقتك وشاركها</button><a class="btn btn-brand" href="https://drinks-aroma.com/" target="_blank" rel="noopener">اطلب عبر المتجر الإلكتروني</a><button class="btn btn-line" type="button" id="copy">انسخ النتيجة</button><button class="btn btn-line" type="button" id="again">أعد الاختبار</button><button class="btn btn-line rhome" type="button" data-home><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5h3v5H18V9.5"/></svg>الرجوع للصفحة الرئيسية</button><span class="toast" id="toast" role="status"></span></div>
  `;
  $('quizBox').style.display='none';$('result').style.display='block';save();
  document.querySelectorAll('[data-share]').forEach(b=>b.onclick=openCard);
@@ -995,6 +1000,7 @@ function showCount(n,anim){const box=$('qcount'),el=$('qcNum');if(!box||!(n>0))r
 fetch(QC,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&showCount(j.count,true)).catch(()=>{});
 function countCompletion(){try{if(sessionStorage.getItem('dfc-counted'))return;sessionStorage.setItem('dfc-counted','1')}catch(_){}
  fetch(QC,{method:'POST',cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&showCount(j.count,true)).catch(()=>{})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]')){e.preventDefault();freshQuiz();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}});
 $('homeLink').onclick=e=>{e.preventDefault();freshQuiz();scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
 $('heroStart').onclick=e=>{e.preventDefault();freshQuiz();$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cardm'))$('cardm').hidden=true});
