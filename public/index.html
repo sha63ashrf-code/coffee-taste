@@ -520,6 +520,11 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 .stage{background:linear-gradient(115deg,#cdbca9 0%,#d9c9b8 45%,#e6d9cb 100%)!important}
 .stage .qsub,.stage .prog{color:#5d4d45}
 .stage .prog{background:rgba(216,201,185,.94)!important}
+/* العنوان الرئيسي في سطر واحد */
+.hero h1{white-space:nowrap!important}
+@media(min-width:641px){.hero h1{font-size:clamp(32px,4.1vw,64px)!important;line-height:1.2}.hero .txt{max-width:min(640px,54vw)}}
+@media(max-width:640px){.hero h1{font-size:min(30px,7.2vw)!important}}
+@media(min-width:761px) and (max-width:1100px){.hero{min-height:max(440px,min(100svh,56vw))!important}.hero .txt{padding-block:24px}}
 </style>
 </head>
 <body>
@@ -534,7 +539,7 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
  <div class="wrap" style="width:100%">
   <div class="txt seq">
    <div class="kick">تجربة تذوّق شخصية</div>
-   <h1>اكتشف قهوتك</h1>
+   <h1>قهوتك لها حكاية.. اكتشفها</h1>
    <p>كل ذوق له حكاية… دعنا نكتشف المحصول الذي يشبهك.</p>
    <div><a class="btn btn-brand" href="#quiz">ابدأ الاختبار <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
   </div>
