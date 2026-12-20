@@ -12,7 +12,7 @@ const checkOnly = process.argv.includes('--check');
 const html = readFileSync(join(src, 'index.html'), 'utf8');
 const refs = new Set();
 for (const m of html.matchAll(/(?:src=|href=|url\(|")((?:img|fonts)\/[\w.\/-]+\.(?:webp|jpe?g|png|svg|woff2?|mp4|webm))/g)) refs.add(m[1]);
-refs.add('logo.webp'); refs.add('og-image.jpg'); refs.add('favicon.ico'); refs.add('apple-touch-icon.png');
+refs.add('logo.webp'); refs.add('og-beans.jpg'); refs.add('favicon.ico'); refs.add('apple-touch-icon.png');
 const missing = [...refs].filter(r => !existsSync(join(src, r)));
 if (missing.length) {
   console.error('ملفات مفقودة:\n' + missing.join('\n'));
