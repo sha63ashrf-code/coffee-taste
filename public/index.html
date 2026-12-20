@@ -772,8 +772,8 @@ async function drawCard(){
  try{await Promise.all(['700 120px PingARLT','400 40px PingARLT','500 40px PingARLT','600 40px PingARLT'].map(f=>document.fonts.load(f,'اكتشف قهوتك 123')))}catch(e){}
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  x.fillStyle='#1e1612';x.fillRect(0,0,W,H);
- try{const hm=await loadImg('img/hero-espresso.webp');cover(x,hm,0,0,W,880)}catch(e){}
- let g=x.createLinearGradient(0,0,0,880);g.addColorStop(0,'rgba(30,22,18,.35)');g.addColorStop(.55,'rgba(30,22,18,.55)');g.addColorStop(1,'#1e1612');x.fillStyle=g;x.fillRect(0,0,W,880);
+ try{const hm=await loadImg('img/card-beans.webp');cover(x,hm,0,0,W,880)}catch(e){}
+ let g=x.createLinearGradient(0,0,0,880);g.addColorStop(0,'rgba(30,22,18,0)');g.addColorStop(.6,'rgba(30,22,18,0)');g.addColorStop(.8,'rgba(30,22,18,.75)');g.addColorStop(1,'#1e1612');x.fillStyle=g;x.fillRect(0,0,W,880);
  try{const lg=await loadImg('logo.webp');const lw=230,lh=lw*lg.height/lg.width;x.fillStyle='rgba(246,242,238,.96)';rr(x,W/2-lw/2-34,70,lw+68,lh+40,26);x.fill();x.drawImage(lg,W/2-lw/2,90,lw,lh)}catch(e){}
  x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
  x.font='400 42px PingARLT, sans-serif';x.fillStyle='#cdb7a2';x.fillText('شخصيتي في التذوق',W/2,700);
