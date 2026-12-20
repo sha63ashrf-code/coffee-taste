@@ -465,6 +465,18 @@ body{background:#fff;color:var(--ink)}
 .hero .txt{padding-block:calc(min(66vh,560px) - 34px) 56px!important;text-align:center}
 .hero .kick{justify-content:center}.hero .txt p{margin-inline:auto}
 }
+/* ===== بانر صورة البن ===== */
+.bn{background:#fff;padding:clamp(56px,7vw,104px) 0}
+.bn-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#efe5da,#e2d2c1);box-shadow:0 40px 80px -50px rgba(68,42,30,.55);min-height:clamp(420px,42vw,580px)}
+.bn-img{margin:0;position:relative;overflow:hidden;order:2}
+.bn-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.04);transition:transform 1.6s var(--ease)}
+.bn-card.in .bn-img img{transform:scale(1)}
+.bn-txt{align-self:center;padding:clamp(32px,5vw,72px)}
+.bn-txt .h2{font-size:clamp(28px,3.4vw,44px);line-height:1.3}
+.bn-txt p{font-size:clamp(16px,1.4vw,18px);line-height:1.9;color:#5d4d45;margin:16px 0 30px;max-width:30em}
+.bn-cta{display:flex;flex-wrap:wrap;gap:12px}
+.bn .btn-line{background:rgba(255,255,255,.6)}
+@media(max-width:760px){.bn{padding:40px 0 56px}.bn-card{grid-template-columns:1fr;min-height:0;border-radius:22px}.bn-img{order:0;aspect-ratio:1/1}.bn-img img{object-position:50% 46%}.bn-txt{padding:26px 22px 30px;text-align:center}.bn-txt .eyebrow{justify-content:center}.bn-txt .h2{font-size:24px}.bn-txt p{font-size:15px;margin:10px auto 22px}.bn-cta{justify-content:center}.bn-cta .btn{flex:1 1 140px}}
 </style>
 </head>
 <body>
@@ -534,6 +546,18 @@ body{background:#fff;color:var(--ink)}
   </div>
  </div>
 </section>
+
+<section class="bn" id="banner" aria-labelledby="bnT"><div class="wrap">
+ <div class="bn-card rv">
+  <figure class="bn-img"><img src="img/banner-beans.webp" alt="وعاء فيه حبوب قهوة محمصة من جهة وقهوة مطحونة من الجهة الأخرى" loading="lazy" width="1024" height="1536"></figure>
+  <div class="bn-txt">
+   <div class="eyebrow">من الحبة إلى الكوب</div>
+   <h2 class="h2" id="bnT">كل محصول له شخصية</h2>
+   <p>أجب عن أربعة أسئلة قصيرة، ونرشّح لك من رفوف نكهة المشروب المحصول الأقرب لذوقك وطريقة تحضيرك.</p>
+   <div class="bn-cta"><a class="btn btn-brand" href="#quiz">ابدأ الاختبار <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn btn-line" href="https://drinks-aroma.com/">تسوّق من المتجر</a></div>
+  </div>
+ </div>
+</div></section>
 
 <footer><div class="wrap">
  <div><img src="logo.webp" alt="شعار نكهة المشروب" width="274" height="198"><div>وجهتك الأولى لعالم القهوة المختصة، بمحاصيل سعودية وعالمية وأدوات التحضير ومكائن القهوة.</div></div>
