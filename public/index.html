@@ -581,9 +581,24 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 /* بانر مختصر ومرتب */
 @media(min-width:761px){.hero{min-height:clamp(420px,min(58vh,38vw),560px)!important}.hero .txt{padding-block:20px}.hero .kick{margin-bottom:14px}.hero p{margin:14px 0 24px}.hv-vid{object-position:0% 45%}}
 @media(max-width:760px){.hv{height:min(46vh,380px)}.hero .txt{padding-block:calc(min(46vh,380px) - 20px) 40px!important}.hero .kick{margin-bottom:10px}.hero p{margin:10px 0 18px}.hv-vid{object-position:50% 45%}}
+/* البانر: الوعاء يلف والحبات تنزل فيه */
+.hv-frame{container-type:size}
+.hv-st{position:absolute;left:0;top:45%;width:max(100cqw,200cqh);aspect-ratio:2/1;transform:translateY(-45%)}
+.hv-st picture{display:block;position:absolute;inset:0}
+.hv-st .hv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:none!important;transition:none}
+.hv-bowl{position:absolute;left:5.4167%;top:27%;width:23%;aspect-ratio:1;z-index:1}
+.hv-bowl img{display:block;width:100%;height:100%;animation:hvSpin 16s linear infinite}
+@keyframes hvSpin{to{transform:rotate(360deg)}}
+.hv-rain{position:absolute;left:5.4167%;top:27%;width:23%;aspect-ratio:1;z-index:2;pointer-events:none}
+.hv-rain i{position:absolute;left:var(--x);top:-140%;width:var(--s);opacity:0;animation:hvDrop 2.8s cubic-bezier(.5,0,.9,.6) infinite;animation-delay:var(--d)}
+.hv-rain svg{display:block;width:100%;height:auto;filter:drop-shadow(-4px 7px 4px rgba(60,38,20,.35))}
+@keyframes hvDrop{0%{top:-140%;transform:rotate(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{top:42%;transform:rotate(var(--r));opacity:0}}
+@media(max-width:760px){.hv-st{left:50%;width:max(100cqw,66.667cqh);aspect-ratio:2/3;transform:translate(-50%,-45%)}.hv-bowl,.hv-rain{left:16.28%;top:27.02%;width:68.95%}.hv-rain i{width:calc(var(--s) * .55)}}
+@media (prefers-reduced-motion:reduce){.hv-bowl img{animation:none}.hv-rain{display:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="bnG" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#8a5634"/><stop offset=".55" stop-color="#5a321d"/><stop offset="1" stop-color="#2e180d"/></radialGradient></defs><symbol id="bean" viewBox="0 0 60 80"><ellipse cx="30" cy="40" rx="26" ry="36" fill="url(#bnG)"/><ellipse cx="21" cy="25" rx="7" ry="14" fill="#fff" opacity=".16" transform="rotate(-14 21 25)"/><path d="M31 6C21 24 40 50 29 74" fill="none" stroke="#1f0f07" stroke-width="3.4" stroke-linecap="round"/></symbol></svg>
 <header class="hdr" id="hdr"><div class="wrap">
  <a class="brand" href="https://drinks-aroma.com/" aria-label="نكهة المشروب، الصفحة الرئيسية للمتجر">
   <img src="logo.webp" alt="شعار نكهة المشروب" width="274" height="198">
@@ -602,7 +617,11 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
   <div class="hv">
    <div class="hv-ring" aria-hidden="true"></div>
    <div class="hv-frame">
-    <picture><source media="(min-width:761px)" srcset="img/hero-beans-wide2.webp" width="2400" height="1200"><img class="hv-vid" src="img/hero-beans.webp" alt="" width="1024" height="1536" fetchpriority="high"></picture>
+    <div class="hv-st">
+     <picture><source media="(min-width:761px)" srcset="img/hero-beans-wide2.webp" width="2400" height="1200"><img class="hv-vid" src="img/hero-beans.webp" alt="" width="1024" height="1536" fetchpriority="high"></picture>
+     <div class="hv-bowl"><img src="img/hero-bowl.webp" alt="" width="706" height="706"></div>
+     <div class="hv-rain"><i style="--x:22%;--d:0s;--s:11%;--r:240deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:52%;--d:0.35s;--s:13%;--r:-200deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:38%;--d:0.7s;--s:10%;--r:300deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:64%;--d:1.05s;--s:12%;--r:-260deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:30%;--d:1.4s;--s:14%;--r:200deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:58%;--d:1.75s;--s:10.5%;--r:-300deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:44%;--d:2.1s;--s:12.5%;--r:280deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i><i style="--x:70%;--d:2.45s;--s:11%;--r:-220deg"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></i></div>
+    </div>
    </div>
   </div>
  </div>
