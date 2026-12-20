@@ -1003,7 +1003,9 @@ function showCount(n,anim){const box=$('qcount'),el=$('qcNum');if(!box||!(n>0))r
  const from=Number(el.dataset.v||0),t0=performance.now(),D=from?600:1400;el.dataset.v=n;
  const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(n-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 fetch(QC,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&showCount(j.count,true)).catch(()=>{});
-function countCompletion(){try{if(sessionStorage.getItem('dfc-counted'))return;sessionStorage.setItem('dfc-counted','1')}catch(_){}
+/* كل جهاز يُحسب مرة واحدة فقط. أجهزة صاحبة المتجر لا تُحسب: افتح الموقع مرة واحدة بـ ?owner */
+const QCK='dfc-counted-v2';try{if(/[?&]owner\b/.test(location.search)){localStorage.setItem(QCK,'owner');history.replaceState(history.state,'',location.pathname+location.hash)}}catch(_){}
+function countCompletion(){try{if(localStorage.getItem(QCK))return;localStorage.setItem(QCK,'1')}catch(_){return}
  fetch(QC,{method:'POST',cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&showCount(j.count,true)).catch(()=>{})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]')){e.preventDefault();freshQuiz();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}});
 $('homeLink').onclick=e=>{e.preventDefault();freshQuiz();scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
