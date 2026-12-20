@@ -34,3 +34,8 @@ npm start          ← افتح http://localhost:3000
 وعند ربط دومين خاص يمكن إضافة متغير بيئة `SITE_URL` (مثل https://coffee.drinks-aroma.com).
 
 وسوم المشاركة في index.html تحتوي %SITE_URL%، ويستبدلها البناء بالرابط الكامل للموقع حتى تظهر صورة المعاينة في واتساب.
+
+## عدّاد من أكمل الاختبار
+- `api/quiz-count.js` دالة Vercel: `GET` يرجع العدد، `POST` يزيده واحداً (مرة واحدة لكل زيارة).
+- يحتاج قاعدة Upstash Redis مربوطة بالمشروع: Vercel → المشروع → Storage → Upstash for Redis (مجاني) → Connect. تضاف المتغيرات `KV_REST_API_URL` و`KV_REST_API_TOKEN` تلقائياً، ثم Redeploy.
+- قبل الربط يبقى العدّاد مخفياً في الصفحة.

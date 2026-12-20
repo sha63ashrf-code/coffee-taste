@@ -520,6 +520,14 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
 .cards.tools .bd{grid-template-columns:1fr;padding:10px 12px!important}
 .cards.tools h4{font-size:14px!important}
 .cards.tools .ft{grid-column:1;grid-row:auto;margin-top:6px!important}.cards.tools .ft .btn{margin-inline-start:auto!important;min-height:32px!important}}
+/* عدّاد من أكمل الاختبار */
+.qcount{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(106,80,68,.18);box-shadow:0 10px 26px -18px rgba(68,42,30,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--pdark)}
+.qcount[hidden]{display:none}
+.qc-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff}.qc-ic svg{width:17px;height:17px}
+.qcount b{font:700 20px/1 var(--f);letter-spacing:.02em;font-variant-numeric:tabular-nums;direction:ltr}
+.qc-lb{font:500 14px var(--f);color:#6a5044}
+.qcount.in{animation:qcIn .8s var(--ease,ease) both}@keyframes qcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.qcount{margin-top:14px;padding:6px 14px 6px 10px;gap:8px}.qc-ic{width:26px;height:26px}.qcount b{font-size:17px}.qc-lb{font-size:13px}}
 /* رابط الصفحة الرئيسية */
 .nav a.home{display:inline-flex!important;align-items:center;gap:6px}
 @media(max-width:760px){.nav a.home{padding:8px 10px;font-size:14px}}
@@ -638,6 +646,7 @@ footer .soc a{border-color:rgba(68,42,30,.28)!important}
    <h1>قهوتك لها حكاية.. اكتشفها</h1>
    <p>كل ذوق له حكاية… دعنا نكتشف المحصول الذي يشبهك.</p>
    <div><a class="btn btn-brand" id="heroStart" href="#quiz">ابدأ الاختبار <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+   <div class="qcount" id="qcount" hidden aria-live="polite"><span class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/></svg></span><b id="qcNum">0</b><span class="qc-lb">عميل اكتشف قهوته معنا</span></div>
   </div>
   <div class="hv">
    <div class="hv-ring" aria-hidden="true"></div>
@@ -907,7 +916,7 @@ function showResult(){
  $('quizBox').style.display='none';$('result').style.display='block';save();
  document.querySelectorAll('[data-share]').forEach(b=>b.onclick=openCard);
  if($('discCode'))$('discCode').onclick=()=>{navigator.clipboard.writeText(CFG.discount.code).then(()=>{$('discCode').textContent='تم النسخ';setTimeout(()=>$('discCode').textContent=CFG.discount.code,1500)}).catch(()=>{});track('discount_copy')};
- if(!restoring)track('quiz_complete',{persona:pn});
+ if(!restoring){track('quiz_complete',{persona:pn});countCompletion()}
  if(!restoring)$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'});
  setTimeout(()=>{document.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%');document.querySelectorAll('#result .card').forEach((c,k)=>setTimeout(()=>c.classList.add('in'),k*110))},reduce?0:250);
  $('copy').onclick=()=>{navigator.clipboard.writeText(summary).then(()=>$('toast').textContent='تم نسخ النتيجة').catch(()=>$('toast').textContent='تعذّر النسخ')};
@@ -970,6 +979,16 @@ async function openCard(){
 }
 function freshQuiz(){for(const k in A)delete A[k];started=false;$('result').style.display='none';$('quizBox').style.display='block';paint();try{sessionStorage.removeItem(SK);sessionStorage.removeItem(SK+'-y')}catch(_){}if($('cardm'))$('cardm').hidden=true;history.replaceState(null,'',location.pathname+location.search)}
 if(reduce)document.querySelectorAll('.duo video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+/* عدّاد من أكمل الاختبار (Vercel /api/quiz-count) */
+const QC='/api/quiz-count';
+function showCount(n,anim){const box=$('qcount'),el=$('qcNum');if(!box||!(n>0))return;const fmt=v=>Math.round(v).toLocaleString('en-US');
+ const first=box.hidden;box.hidden=false;if(first)box.classList.add('in');
+ if(!anim||reduce){el.textContent=fmt(n);return}
+ const from=Number(el.dataset.v||0),t0=performance.now(),D=from?600:1400;el.dataset.v=n;
+ const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(n-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+fetch(QC,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&showCount(j.count,true)).catch(()=>{});
+function countCompletion(){try{if(sessionStorage.getItem('dfc-counted'))return;sessionStorage.setItem('dfc-counted','1')}catch(_){}
+ fetch(QC,{method:'POST',cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&showCount(j.count,true)).catch(()=>{})}
 $('homeLink').onclick=e=>{e.preventDefault();freshQuiz();scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
 $('heroStart').onclick=e=>{e.preventDefault();freshQuiz();$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cardm'))$('cardm').hidden=true});
