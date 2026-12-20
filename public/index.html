@@ -927,11 +927,11 @@ function showResult(){
  $('quizBox').style.display='none';$('result').style.display='block';save();
  document.querySelectorAll('[data-share]').forEach(b=>b.onclick=openCard);
  if($('discCode'))$('discCode').onclick=()=>{navigator.clipboard.writeText(CFG.discount.code).then(()=>{$('discCode').textContent='تم النسخ';setTimeout(()=>$('discCode').textContent=CFG.discount.code,1500)}).catch(()=>{});track('discount_copy')};
- if(!restoring){track('quiz_complete',{persona:pn});countCompletion()}
+ if(!restoring){track('quiz_complete',{persona:pn});countCompletion();if(!(history.state&&history.state.dfc))history.pushState({dfc:'result'},'')}
  if(!restoring)$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'});
  setTimeout(()=>{document.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%');document.querySelectorAll('#result .card').forEach((c,k)=>setTimeout(()=>c.classList.add('in'),k*110))},reduce?0:250);
  $('copy').onclick=()=>{navigator.clipboard.writeText(summary).then(()=>$('toast').textContent='تم نسخ النتيجة').catch(()=>$('toast').textContent='تعذّر النسخ')};
- $('again').onclick=()=>{for(const k in A)delete A[k];$('result').style.display='none';$('quizBox').style.display='block';paint();$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+ $('again').onclick=()=>{freshQuiz();$('quiz').scrollIntoView({behavior:reduce?'auto':'smooth'})};
  try{localStorage.setItem('dfc-last',JSON.stringify(A))}catch(e){}
 }
 /* إعدادات: كود الخصم وأدوات التتبّع (تُعبّأ بالقيم الحقيقية فقط) */
@@ -988,7 +988,9 @@ async function openCard(){
  const can=navigator.canShare&&navigator.canShare({files:[file]});sh.hidden=!can;
  sh.onclick=()=>{track('share_card_share');navigator.share({files:[file],title:'قهوتك لها حكاية.. اكتشفها',text:'شخصيتي في التذوق: '+RES.pn+'\nاكتشف قهوتك أنت: '+location.origin}).catch(()=>{})};
 }
-function freshQuiz(){for(const k in A)delete A[k];started=false;$('result').style.display='none';$('quizBox').style.display='block';paint();try{sessionStorage.removeItem(SK);sessionStorage.removeItem(SK+'-y')}catch(_){}if($('cardm'))$('cardm').hidden=true;history.replaceState(null,'',location.pathname+location.search)}
+function freshQuiz(){for(const k in A)delete A[k];started=false;$('result').style.display='none';$('quizBox').style.display='block';paint();try{sessionStorage.removeItem(SK);sessionStorage.removeItem(SK+'-y')}catch(_){}if($('cardm'))$('cardm').hidden=true;if(history.state&&history.state.dfc)history.back();else history.replaceState(null,'',location.pathname+location.search)}
+/* زر الرجوع في المتصفح/الجوال من صفحة النتيجة يرجع للصفحة الرئيسية */
+addEventListener('popstate',()=>{if($('result').style.display==='block'){freshQuiz();scrollTo(0,0)}});
 if(reduce)document.querySelectorAll('.duo video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 /* عدّاد من أكمل الاختبار (Vercel /api/quiz-count) */
 const QC='/api/quiz-count';
