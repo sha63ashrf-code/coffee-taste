@@ -26,7 +26,7 @@
 <meta name="claude:search" content="صفحة عربية فاخرة لمتجر قهوة مختصة بعنوان اكتشف قهوتك، بواجهة سينمائية بصور فوتوغرافية دافئة لتحضير القهوة. يجيب الزائر عن أربعة أسئلة في شاشات متتالية بانتقالات ناعمة، فيحصل على شخصية تذوق وترشيح محاصيل وأدوات تحضير من المتجر ووصفة تحضير. تشبه صفحات العلامات الفاخرة واختبارات اختيار القهوة.">
 <link rel="preload" href="fonts/PingARLT-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PingARLT-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-beans.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/hero-beans-wide.webp" as="image" fetchpriority="high" media="(min-width:761px)"><link rel="preload" href="img/hero-beans.webp" as="image" fetchpriority="high" media="(max-width:760px)">
 <style>
 /* VOICE: هادئ وفاخر كمحمصة مختصة بعد الغروب، كل كلمة محسوبة
    IDEA: عرض سينمائي يقود الضيف من لقطة التحضير إلى بطاقة تذوق شخصية
@@ -470,6 +470,21 @@ body{background:#fff;color:var(--ink)}
 .hv-frame::after{background:none}
 .hv-vid{object-position:50% 46%}
 @media(max-width:760px){.hv-vid{object-position:50% 44%}.hv-frame::after{background:linear-gradient(to top,var(--heroBg) 0%,rgba(247,243,239,.85) 9%,rgba(247,243,239,0) 30%)}}
+/* بانر بعرض الشاشة كاملة على الكمبيوتر */
+@media(min-width:761px){
+.hero{min-height:min(calc(100svh - 0px),980px)}
+.hero .wrap{display:block}
+.hero .txt{max-width:min(560px,46vw);margin-inline-start:0}
+.hv{position:absolute;inset:72px 0 0 0;width:auto;aspect-ratio:auto;justify-self:stretch;z-index:0;transform:none;transition:opacity 1.2s var(--ease)}
+.hero.on .hv{transform:none}
+.hv::before,.hv-ring{display:none}
+.hv-frame{inset:0;border-radius:0;box-shadow:none;background:#d9c7b4}
+.hv-frame::after{display:none}
+.hv picture{display:contents}
+.hv-vid{object-fit:cover;object-position:0% 50%;transform:scale(1.03);transition:transform 2.4s var(--ease)}
+.hero.on .hv-vid{transform:none}
+.cue{display:none}
+}
 </style>
 </head>
 <body>
@@ -491,7 +506,7 @@ body{background:#fff;color:var(--ink)}
   <div class="hv">
    <div class="hv-ring" aria-hidden="true"></div>
    <div class="hv-frame">
-    <img class="hv-vid" src="img/hero-beans.webp" alt="" width="1024" height="1536" fetchpriority="high">
+    <picture><source media="(min-width:761px)" srcset="img/hero-beans-wide.webp" width="2400" height="1200"><img class="hv-vid" src="img/hero-beans.webp" alt="" width="1024" height="1536" fetchpriority="high"></picture>
    </div>
   </div>
  </div>
